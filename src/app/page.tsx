@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ResultDashboard } from "@/components/demo/ResultDashboard";
-import { ArrowRight, Video, Sparkles, CheckCircle2, ChevronRight, Play, Network, BookOpen, Download } from "lucide-react";
+import { ArrowLeft, ArrowRight, Video, Sparkles, CheckCircle2, ChevronRight, Play, Network, BookOpen, Download } from "lucide-react";
 import demoData from "@/lib/demo/data.json";
 
 const STATUS_MESSAGES = [
@@ -33,6 +33,12 @@ export default function LandingPage() {
     const [progress, setProgress] = useState(0);
     const [statusIdx, setStatusIdx] = useState(0);
 
+    const resetToHome = () => {
+        setStep("hero");
+        setProgress(0);
+        setStatusIdx(0);
+    };
+
     const startAnalysis = () => {
         setStep("analyzing");
         let currentProgress = 0;
@@ -56,8 +62,11 @@ export default function LandingPage() {
             {/* Header / Navbar */}
             <header className="fixed top-0 left-0 right-0 z-50 bg-[#FDFBF7]/80 backdrop-blur-md border-b border-stone-100">
                 <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 bg-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-200">
+                    <div 
+                        className="flex items-center gap-2.5 cursor-pointer group"
+                        onClick={resetToHome}
+                    >
+                        <div className="w-9 h-9 bg-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-200 group-hover:scale-105 transition-transform">
                             <Video className="w-5 h-5 text-white" />
                         </div>
                         <span className="text-xl font-bold tracking-tight">Video-Helper</span>
@@ -178,10 +187,19 @@ export default function LandingPage() {
                             animate={{ opacity: 1, scale: 1 }}
                             className="max-w-7xl mx-auto px-6 py-8"
                         >
-                            <div className="mb-6 flex items-center justify-between">
-                                <div>
-                                    <h2 className="text-2xl font-bold">Interactive Demo: Kubernetes Core Principles</h2>
-                                    <p className="text-stone-500 text-sm">Explore how Video-Helper transforms this video into visual and structured knowledge.</p>
+                             <div className="mb-6 flex items-center justify-between">
+                                <div className="flex items-center gap-4">
+                                    <button 
+                                        onClick={resetToHome}
+                                        className="p-2 hover:bg-stone-100 rounded-full transition-colors text-stone-400 hover:text-stone-900"
+                                        title="Back to Home"
+                                    >
+                                        <ArrowLeft className="w-6 h-6" />
+                                    </button>
+                                    <div>
+                                        <h2 className="text-2xl font-bold">Interactive Demo: Kubernetes Core Principles</h2>
+                                        <p className="text-stone-500 text-sm">Explore how Video-Helper transforms this video into visual and structured knowledge.</p>
+                                    </div>
                                 </div>
                                 <button className="flex items-center gap-2 px-4 py-2 border border-stone-200 rounded-lg text-sm font-semibold hover:bg-stone-50 transition-colors">
                                     <Download className="w-4 h-4" /> 下载应用体验完整功能
