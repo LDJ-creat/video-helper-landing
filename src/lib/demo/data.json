@@ -1,0 +1,412 @@
+{
+  "mindmap": {
+    "nodes": [
+      {
+        "id": "root",
+        "type": "root",
+        "label": "Kubernetes 核心原理",
+        "level": 0,
+        "data": {},
+        "position": { "x": 0, "y": 825 }
+      },
+      {
+        "id": "topic-0",
+        "type": "topic",
+        "label": "引入背景与核心价值",
+        "level": 1,
+        "data": { "targetBlockId": "b0" },
+        "position": { "x": 300, "y": 75 }
+      },
+      {
+        "id": "topic-1",
+        "type": "topic",
+        "label": "集群架构设计",
+        "level": 1,
+        "data": { "targetBlockId": "b1" },
+        "position": { "x": 300, "y": 375 }
+      },
+      {
+        "id": "topic-2",
+        "type": "topic",
+        "label": "工作节点与Pod",
+        "level": 1,
+        "data": { "targetBlockId": "b2" },
+        "position": { "x": 300, "y": 675 }
+      },
+      {
+        "id": "topic-3",
+        "type": "topic",
+        "label": "服务暴露与网络",
+        "level": 1,
+        "data": { "targetBlockId": "b3" },
+        "position": { "x": 300, "y": 975 }
+      },
+      {
+        "id": "topic-4",
+        "type": "topic",
+        "label": "完整工作流程",
+        "level": 1,
+        "data": { "targetBlockId": "b4" },
+        "position": { "x": 300, "y": 1350 }
+      },
+      {
+        "id": "topic-5",
+        "type": "topic",
+        "label": "工程实践价值",
+        "level": 1,
+        "data": { "targetBlockId": "b5" },
+        "position": { "x": 300, "y": 1725 }
+      },
+      {
+        "id": "detail-0-0",
+        "type": "detail",
+        "label": "手动运维痛点：多服务器+高频更新→效率低下",
+        "level": 2,
+        "data": { "targetBlockId": "b0", "targetHighlightId": "h0-0" },
+        "position": { "x": 600, "y": 0 }
+      },
+      {
+        "id": "detail-0-1",
+        "type": "detail",
+        "label": "K8S核心能力：声明式配置 + 自动扩缩容",
+        "level": 2,
+        "data": { "targetBlockId": "b0", "targetHighlightId": "h0-1" },
+        "position": { "x": 600, "y": 150 }
+      },
+      {
+        "id": "detail-1-0",
+        "type": "detail",
+        "label": "控制平面 vs 工作节点：决策层与执行层分离",
+        "level": 2,
+        "data": { "targetBlockId": "b1", "targetHighlightId": "h1-0" },
+        "position": { "x": 600, "y": 300 }
+      },
+      {
+        "id": "detail-1-1",
+        "type": "detail",
+        "label": "控制平面四大组件：API Server、Controller Manager、Scheduler、etcd",
+        "level": 2,
+        "data": { "targetBlockId": "b1", "targetHighlightId": "h1-1" },
+        "position": { "x": 600, "y": 450 }
+      },
+      {
+        "id": "detail-2-0",
+        "type": "detail",
+        "label": "Node组成：Kubelet + Container Runtime（如Docker）",
+        "level": 2,
+        "data": { "targetBlockId": "b2", "targetHighlightId": "h2-0" },
+        "position": { "x": 600, "y": 600 }
+      },
+      {
+        "id": "detail-2-1",
+        "type": "detail",
+        "label": "Pod是最小调度单元：封装容器、共享网络与存储",
+        "level": 2,
+        "data": { "targetBlockId": "b2", "targetHighlightId": "h2-1" },
+        "position": { "x": 600, "y": 750 }
+      },
+      {
+        "id": "detail-3-0",
+        "type": "detail",
+        "label": "Service提供稳定入口，实现服务发现与负载均衡",
+        "level": 2,
+        "data": { "targetBlockId": "b3", "targetHighlightId": "h3-0" },
+        "position": { "x": 600, "y": 900 }
+      },
+      {
+        "id": "detail-3-1",
+        "type": "detail",
+        "label": "kube-proxy保障集群内网络通信",
+        "level": 2,
+        "data": { "targetBlockId": "b3", "targetHighlightId": "h3-1" },
+        "position": { "x": 600, "y": 1050 }
+      },
+      {
+        "id": "detail-4-0",
+        "type": "detail",
+        "label": "kubectl是标准CLI工具，基于YAML声明式操作",
+        "level": 2,
+        "data": { "targetBlockId": "b4", "targetHighlightId": "h4-0" },
+        "position": { "x": 600, "y": 1200 }
+      },
+      {
+        "id": "detail-4-1",
+        "type": "detail",
+        "label": "部署全流程：YAML → API Server → etcd → Scheduler → Kubelet → 容器运行",
+        "level": 2,
+        "data": { "targetBlockId": "b4", "targetHighlightId": "h4-1" },
+        "position": { "x": 600, "y": 1350 }
+      },
+      {
+        "id": "detail-4-2",
+        "type": "detail",
+        "label": "外部请求经Service自动路由至Pod，解耦用户与基础设施",
+        "level": 2,
+        "data": { "targetBlockId": "b4", "targetHighlightId": "h4-2" },
+        "position": { "x": 600, "y": 1500 }
+      },
+      {
+        "id": "detail-5-0",
+        "type": "detail",
+        "label": "提升研发效能：标准化YAML替代手工命令，支撑规模化运维",
+        "level": 2,
+        "data": { "targetBlockId": "b5", "targetHighlightId": "h5-0" },
+        "position": { "x": 600, "y": 1650 }
+      },
+      {
+        "id": "detail-5-1",
+        "type": "detail",
+        "label": "本节为K8S原理全景概览，涵盖架构、核心对象与典型流程",
+        "level": 2,
+        "data": { "targetBlockId": "b5", "targetHighlightId": "h5-1" },
+        "position": { "x": 600, "y": 1800 }
+      }
+    ],
+    "edges": [
+      { "id": "e0", "source": "root", "target": "topic-0", "label": null },
+      { "id": "e1", "source": "root", "target": "topic-1", "label": null },
+      { "id": "e2", "source": "root", "target": "topic-2", "label": null },
+      { "id": "e3", "source": "root", "target": "topic-3", "label": null },
+      { "id": "e4", "source": "root", "target": "topic-4", "label": null },
+      { "id": "e5", "source": "root", "target": "topic-5", "label": null },
+      { "id": "e6", "source": "topic-0", "target": "detail-0-0", "label": null },
+      { "id": "e7", "source": "topic-0", "target": "detail-0-1", "label": null },
+      { "id": "e8", "source": "topic-1", "target": "detail-1-0", "label": null },
+      { "id": "e9", "source": "topic-1", "target": "detail-1-1", "label": null },
+      { "id": "e10", "source": "topic-2", "target": "detail-2-0", "label": null },
+      { "id": "e11", "source": "topic-2", "target": "detail-2-1", "label": null },
+      { "id": "e12", "source": "topic-3", "target": "detail-3-0", "label": null },
+      { "id": "e13", "source": "topic-3", "target": "detail-3-1", "label": null },
+      { "id": "e14", "source": "topic-4", "target": "detail-4-0", "label": null },
+      { "id": "e15", "source": "topic-4", "target": "detail-4-1", "label": null },
+      { "id": "e16", "source": "topic-4", "target": "detail-4-2", "label": null },
+      { "id": "e17", "source": "topic-5", "target": "detail-5-0", "label": null },
+      { "id": "e18", "source": "topic-5", "target": "detail-5-1", "label": null }
+    ]
+  },
+  "content_blocks": [
+    {
+      "blockId": "b0",
+      "idx": 0,
+      "title": "K8S 的引入背景与核心价值",
+      "startMs": 3600,
+      "endMs": 62280,
+      "highlights": [
+        {
+          "highlightId": "h0-0",
+          "idx": 0,
+          "text": "传统运维痛点：博客应用部署在多台服务器，需求增长导致手动更新频繁、耗时耗力，严重挤占开发时间",
+          "startMs": 3600,
+          "endMs": 33360,
+          "keyframes": []
+        },
+        {
+          "highlightId": "h0-1",
+          "idx": 1,
+          "text": "Kubernetes（K8S）作为自动化解决方案：通过声明式配置实现应用的自动扩缩容与统一管理",
+          "startMs": 38960,
+          "endMs": 62280,
+          "keyframes": []
+        }
+      ]
+    },
+    {
+      "blockId": "b1",
+      "idx": 1,
+      "title": "K8S 架构：控制平面与工作节点",
+      "startMs": 72240,
+      "endMs": 143440,
+      "highlights": [
+        {
+          "highlightId": "h1-0",
+          "idx": 0,
+          "text": "K8S 将集群划分为两大部分：控制平面（Control Plane）负责集群调度与决策；工作节点（Node）负责运行实际应用服务",
+          "startMs": 72240,
+          "endMs": 91360,
+          "keyframes": []
+        },
+        {
+          "highlightId": "h1-1",
+          "idx": 1,
+          "text": "控制平面核心组件：API Server（提供统一REST接口）、Controller Manager（执行控制器逻辑）、Scheduler（将Pod调度到合适Node）、etcd（持久化存储集群状态）",
+          "startMs": 97720,
+          "endMs": 143440,
+          "keyframes": [
+            {
+              "timeMs": 110720,
+              "assetId": "521a93ed-1755-4702-b6d9-6029e641c4f0",
+              "contentUrl": "/demo/kf_521a93ed.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockId": "b2",
+      "idx": 2,
+      "title": "工作节点（Node）组成与Pod概念",
+      "startMs": 149400,
+      "endMs": 205800,
+      "highlights": [
+        {
+          "highlightId": "h2-0",
+          "idx": 0,
+          "text": "Node 可以是裸机或虚拟机，每个Node运行多个应用服务；其核心组件包括 Kubelet（与控制平面通信并管理容器生命周期）和 Container Runtime（如Docker，负责镜像拉取与容器运行）",
+          "startMs": 149400,
+          "endMs": 181760,
+          "keyframes": []
+        },
+        {
+          "highlightId": "h2-1",
+          "idx": 1,
+          "text": "Pod 是K8S中最小的可调度与管理单元，一个Pod可封装一个或多个紧密耦合的容器，共享网络与存储",
+          "startMs": 203000,
+          "endMs": 205800,
+          "keyframes": []
+        }
+      ]
+    },
+    {
+      "blockId": "b3",
+      "idx": 3,
+      "title": "服务暴露与集群网络",
+      "startMs": 221680,
+      "endMs": 252160,
+      "highlights": [
+        {
+          "highlightId": "h3-0",
+          "idx": 0,
+          "text": "K8S 集群通常由多个Node组成高可用架构；Service 资源为一组Pod提供稳定的网络入口，对外暴露服务（如HTTP）",
+          "startMs": 221680,
+          "endMs": 244480,
+          "keyframes": []
+        },
+        {
+          "highlightId": "h3-1",
+          "idx": 1,
+          "text": "Service 通过K8S内置的代理机制（如kube-proxy）实现负载均衡与服务发现，屏蔽后端Pod动态变化",
+          "startMs": 248360,
+          "endMs": 252160,
+          "keyframes": []
+        }
+      ]
+    },
+    {
+      "blockId": "b4",
+      "idx": 4,
+      "title": "K8S 工作流程：从配置到运行",
+      "startMs": 257120,
+      "endMs": 338920,
+      "highlights": [
+        {
+          "highlightId": "h4-0",
+          "idx": 0,
+          "text": "使用kubectl命令行工具操作K8S：它封装对API Server的调用，支持声明式部署（YAML配置文件）",
+          "startMs": 257120,
+          "endMs": 263440,
+          "keyframes": []
+        },
+        {
+          "highlightId": "h4-1",
+          "idx": 1,
+          "text": "典型部署流程：编写YAML定义资源 → kubectl apply提交 → API Server接收并存入etcd → Scheduler调度Pod → Kubelet在Node上拉取镜像、启动容器",
+          "startMs": 268560,
+          "endMs": 301200,
+          "keyframes": [
+            {
+              "timeMs": 288760,
+              "assetId": "232b3b7d-9833-416c-8051-caad9f1b12b9",
+              "contentUrl": "/demo/kf_232b3b7d.jpg"
+            }
+          ]
+        },
+        {
+          "highlightId": "h4-2",
+          "idx": 2,
+          "text": "用户请求经Service入口进入集群，被自动路由至后端Pod；结果原路返回，全程无需感知底层节点细节",
+          "startMs": 315560,
+          "endMs": 338920,
+          "keyframes": []
+        }
+      ]
+    },
+    {
+      "blockId": "b5",
+      "idx": 5,
+      "title": "K8S 的工程价值与总结",
+      "startMs": 345480,
+      "endMs": 370320,
+      "highlights": [
+        {
+          "highlightId": "h5-0",
+          "idx": 0,
+          "text": "K8S显著提升研发效能：大厂工程师通过YAML声明即可完成部署、扩缩容、滚动更新等操作，告别重复性手工命令",
+          "startMs": 345480,
+          "endMs": 355760,
+          "keyframes": []
+        },
+        {
+          "highlightId": "h5-1",
+          "idx": 1,
+          "text": "本节系统梳理了K8S核心架构（控制平面/Node）、关键抽象（Pod/Service）、工作流程及工程价值，为深入学习奠定基础",
+          "startMs": 345480,
+          "endMs": 345481,
+          "keyframes": []
+        }
+      ]
+    }
+  ],
+  "asset_refs": [
+    { "assetId": "4a69328e-34de-45f3-a0b2-24bad6083fda", "kind": "video" },
+    { "assetId": "521a93ed-1755-4702-b6d9-6029e641c4f0", "kind": "screenshot" },
+    { "assetId": "232b3b7d-9833-416c-8051-caad9f1b12b9", "kind": "screenshot" }
+  ],
+  "chat": {
+    "initialMessages": [
+      { "id": "m1", "role": "assistant", "content": "你好！我是你的 AI 学习助手。关于这段 Kubernetes 核心原理的视频，你有什么想问的吗？" }
+    ],
+    "mockResponses": [
+      {
+        "keywords": ["什么是 Pod", "pod"],
+        "response": "在 Kubernetes 中，**Pod** 是最小的可调度单位。它可以包含一个或多个容器，这些容器共享网络和存储资源。你可以把它看作是承载容器的“豌豆荚”。"
+      },
+      {
+        "keywords": ["核心组件", "架构"],
+        "response": "Kubernetes 的架构主要分为两部分：\n1. **控制平面 (Control Plane)**: 负责集群决策，组件包括 API Server, Scheduler, Controller Manager 和 etcd。\n2. **工作节点 (Node)**: 负责运行容器，组件包括 Kubelet, kube-proxy 和 容器运行时。"
+      },
+      {
+        "keywords": ["etcd"],
+        "response": "**etcd** 是 Kubernetes 的“大脑记忆”。它是一个分布式的键值存储库，用于持久化地存储集群的所有配置数据和状态信息。"
+      }
+    ],
+    "defaultResponse": "这是一个非常好的问题！在 Kubernetes 的世界里，理解组件之间的协作是关键。建议你可以再观察一下视频中关于“部署流程”的讲解。"
+  },
+  "exercises": {
+    "sessions": [
+      { "id": "demo-session-1", "updatedAtMs": 1711248000000, "score": 100 }
+    ],
+    "questions": [
+      {
+        "question": "Kubernetes 中最小的可调度单元是什么？",
+        "options": ["Container", "Pod", "Node", "Service"],
+        "correctAnswer": "Pod",
+        "explanation": "Pod 是 Kubernetes 中的最小物理单元，它可以包含一个或多个容器，共享相同的网络命名空间和存储卷。",
+        "questionHash": "q1"
+      },
+      {
+        "question": "以下哪个组件负责将 Pod 调度到合适的节点上？",
+        "options": ["API Server", "Controller Manager", "Scheduler", "etcd"],
+        "correctAnswer": "Scheduler",
+        "explanation": "Scheduler 负责监视新创建的、未指定运行节点的 Pod，并为它们选择一个最佳节点。",
+        "questionHash": "q2"
+      },
+      {
+        "question": "etcd 在 Kubernetes 集群中扮演什么角色？",
+        "options": ["容器运行时", "网络代理", "持久化键值存储", "命令行工具"],
+        "correctAnswer": "持久化键值存储",
+        "explanation": "etcd 用于存储 Kubernetes 集群的所有状态数据和配置信息。",
+        "questionHash": "q3"
+      }
+    ]
+  }
+}

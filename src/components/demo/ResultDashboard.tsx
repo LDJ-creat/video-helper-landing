@@ -1,0 +1,174 @@
+"use client";
+
+import { useState, useRef, useCallback, useEffect } from "react";
+import { VideoPlayer, VideoPlayerRef } from "../features/player/VideoPlayer";
+import { MindmapEditor } from "../features/editor/MindmapEditor";
+import { NoteEditor, NoteEditorRef } from "../features/editor/NoteEditor";
+import { FloatingPlayer } from "../features/player/FloatingPlayer";
+import { AIChat } from "../features/editor/AIChat";
+import { ExercisesCanvas } from "../features/editor/ExercisesCanvas";
+import { ContentBlock, Mindmap } from "@/lib/contracts/resultTypes";
+import { BookOpen, Network, MessageSquare, BrainCircuit, Layout } from "lucide-react";
+
+interface ResultDashboardProps {
+    data: {
+        mindmap: Mindmap;
+        content_blocks: ContentBlock[];
+    };
+    projectId: string;
+}
+
+export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
+    const [activeTab, setActiveTab] = useState<"mindmap" | "chat" | "exercises">("mindmap");
+    const [isFloatingVisible, setIsFloatingVisible] = useState(false);
+    const [isDismissed, setIsDismissed] = useState(false);
+    
+    const videoPlayerRef = useRef<VideoPlayerRef>(null);
+    const noteEditorRef = useRef<NoteEditorRef>(null);
+    const playerContainerRef = useRef<HTMLDivElement>(null);
+    const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null);
+
+    const videoPlayerCallbackRef = useCallback((instance: VideoPlayerRef | null) => {
+        videoPlayerRef.current = instance;
+        const element = instance?.getVideoElement() ?? null;
+        setVideoElement(element);
+    }, []);
+
+    // Intersection Observer for Floating Player
+    const playerContainerCallbackRef = useCallback((element: HTMLDivElement | null) => {
+        if (!element) return;
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (!entry.isIntersecting && entry.boundingClientRect.top < 0 && !isDismissed) {
+                    setIsFloatingVisible(true);
+                } else if (entry.isIntersecting) {
+                    setIsFloatingVisible(false);
+                }
+            },
+            { threshold: 0 }
+        );
+        observer.observe(element);
+        return () => observer.disconnect();
+    }, [isDismissed]);
+
+    // Data Mapping
+    const processedContentBlocks = data.content_blocks.map(block => ({
+        ...block,
+        highlights: block.highlights.map(h => ({
+            ...h,
+            keyframes: (h.keyframes || []).map(kf => ({
+                ...kf,
+                contentUrl: `/demo/kf_${kf.assetId.substring(0, 8)}.jpg` // Match our renamed files
+            }))
+        }))
+    }));
+
+    const handleMindmapNavigation = (targetBlockId: string, targetHighlightId?: string) => {
+        if (targetHighlightId) {
+            noteEditorRef.current?.scrollToHighlight(targetHighlightId);
+        } else {
+            noteEditorRef.current?.scrollToBlock(targetBlockId);
+        }
+    };
+
+    const handleSeek = (timeMs: number) => {
+        videoPlayerRef.current?.seekTo(timeMs);
+        videoPlayerRef.current?.play();
+    };
+
+    const handleExpand = () => {
+        playerContainerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        setIsFloatingVisible(false);
+    };
+
+    return (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 min-h-screen pb-20 font-sans animate-in fade-in slide-in-from-bottom-4 duration-1000">
+            {/* Left Pane: Tabs (Mindmap | Chat | Exercises) */}
+            <div className="lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)] bg-white rounded-xl border border-stone-200 overflow-hidden flex flex-col shadow-sm">
+                
+                {/* Tab Header */}
+                <div className="flex border-b border-stone-200 bg-stone-50/50">
+                    <button
+                        onClick={() => setActiveTab("mindmap")}
+                        className={`flex-1 py-4 text-sm font-medium flex items-center justify-center gap-2 border-b-2 transition-colors ${activeTab === "mindmap"
+                            ? "border-orange-500 text-orange-700 bg-white"
+                            : "border-transparent text-stone-600 hover:text-stone-900 hover:bg-stone-100"
+                        }`}
+                    >
+                        <BrainCircuit className="w-4 h-4" /> 知识导图
+                    </button>
+                    <button
+                        onClick={() => setActiveTab("chat")}
+                        className={`flex-1 py-4 text-sm font-medium flex items-center justify-center gap-2 border-b-2 transition-colors ${activeTab === "chat"
+                            ? "border-orange-500 text-orange-700 bg-white"
+                            : "border-transparent text-stone-600 hover:text-stone-900 hover:bg-stone-100"
+                        }`}
+                    >
+                        <MessageSquare className="w-4 h-4" /> AI 问答
+                    </button>
+                    <button
+                        onClick={() => setActiveTab("exercises")}
+                        className={`flex-1 py-4 text-sm font-medium flex items-center justify-center gap-2 border-b-2 transition-colors ${activeTab === "exercises"
+                            ? "border-orange-500 text-orange-700 bg-white"
+                            : "border-transparent text-stone-600 hover:text-stone-900 hover:bg-stone-100"
+                        }`}
+                    >
+                        <Layout className="w-4 h-4" /> 练习画布
+                    </button>
+                </div>
+
+                {/* Tab Content */}
+                <div className="flex-1 relative overflow-hidden">
+                    {activeTab === "mindmap" && (
+                        <MindmapEditor
+                            projectId={projectId}
+                            resultId="demo"
+                            initialMindmap={data.mindmap}
+                            onNodeNavigation={handleMindmapNavigation}
+                        />
+                    )}
+                    {activeTab === "chat" && <AIChat />}
+                    {activeTab === "exercises" && <ExercisesCanvas />}
+                </div>
+            </div>
+
+            {/* Right Pane: Video + Note - Independent Scroll */}
+            <div className="flex flex-col space-y-6 lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)] overflow-y-auto pb-10 no-scrollbar">
+                {/* Video Player Container */}
+                <div
+                    ref={playerContainerCallbackRef}
+                    className={`shrink-0 bg-black rounded-xl overflow-hidden shadow-lg border border-stone-800 transition-opacity duration-300 ${isFloatingVisible ? 'opacity-20 pointer-events-none grayscale' : 'opacity-100'}`}
+                >
+                    <div ref={playerContainerRef}>
+                        <VideoPlayer
+                            ref={videoPlayerCallbackRef}
+                            src="/demo/source.mp4"
+                        />
+                    </div>
+                </div>
+
+                {/* Note Editor */}
+                <div className="bg-white rounded-xl border border-stone-200 shadow-sm flex-none flex flex-col min-h-[500px]">
+                    <NoteEditor
+                        ref={noteEditorRef}
+                        projectId={projectId}
+                        resultId="demo"
+                        contentBlocks={processedContentBlocks}
+                        onBlockNavigation={handleSeek}
+                    />
+                </div>
+            </div>
+
+            {/* Floating Player */}
+            <FloatingPlayer
+                videoElement={videoElement}
+                isVisible={isFloatingVisible}
+                onExpand={handleExpand}
+                onClose={() => {
+                    setIsDismissed(true);
+                    setIsFloatingVisible(false);
+                }}
+            />
+        </div>
+    );
+}
