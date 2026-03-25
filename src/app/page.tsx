@@ -32,6 +32,7 @@ export default function LandingPage() {
     const [step, setStep] = useState<"hero" | "analyzing" | "demo">("hero");
     const [progress, setProgress] = useState(0);
     const [statusIdx, setStatusIdx] = useState(0);
+    const [hasSeenAnalysis, setHasSeenAnalysis] = useState(false);
 
     const resetToHome = () => {
         setStep("hero");
@@ -40,6 +41,11 @@ export default function LandingPage() {
     };
 
     const startAnalysis = () => {
+        if (hasSeenAnalysis) {
+            setStep("demo");
+            return;
+        }
+
         setStep("analyzing");
         let currentProgress = 0;
         const interval = setInterval(() => {
@@ -47,6 +53,8 @@ export default function LandingPage() {
             if (currentProgress >= 100) {
                 currentProgress = 100;
                 clearInterval(interval);
+                setStatusIdx(STATUS_MESSAGES.length - 1);
+                setHasSeenAnalysis(true);
                 setTimeout(() => setStep("demo"), 800);
             }
             setProgress(currentProgress);
@@ -54,7 +62,7 @@ export default function LandingPage() {
             // Update status message based on progress
             const idealIdx = STATUS_MESSAGES.findIndex(m => currentProgress <= m.progress);
             if (idealIdx !== -1) setStatusIdx(idealIdx);
-        }, 600);
+        }, 800);
     };
 
     return (
@@ -62,7 +70,7 @@ export default function LandingPage() {
             {/* Header / Navbar */}
             <header className="fixed top-0 left-0 right-0 z-50 bg-[#FDFBF7]/80 backdrop-blur-md border-b border-stone-100">
                 <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-                    <div 
+                    <div
                         className="flex items-center gap-2.5 cursor-pointer group"
                         onClick={resetToHome}
                     >
@@ -165,7 +173,20 @@ export default function LandingPage() {
                                     </div>
                                 </div>
 
-                                <h2 className="text-3xl font-bold mb-4">{STATUS_MESSAGES[statusIdx].text}</h2>
+                                <div className="h-[80px] flex items-center justify-center mb-4 overflow-hidden">
+                                    <AnimatePresence mode="wait">
+                                        <motion.h2
+                                            key={statusIdx}
+                                            initial={{ opacity: 0, y: 10 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: -10 }}
+                                            transition={{ duration: 0.3 }}
+                                            className="text-3xl font-bold"
+                                        >
+                                            {STATUS_MESSAGES[statusIdx].text}
+                                        </motion.h2>
+                                    </AnimatePresence>
+                                </div>
 
                                 <div className="w-full h-3 bg-stone-100 rounded-full overflow-hidden mb-4 border border-stone-200">
                                     <motion.div
@@ -187,9 +208,9 @@ export default function LandingPage() {
                             animate={{ opacity: 1, scale: 1 }}
                             className="max-w-7xl mx-auto px-6 py-8"
                         >
-                             <div className="mb-6 flex items-center justify-between">
+                            <div className="mb-6 flex items-center justify-between">
                                 <div className="flex items-center gap-4">
-                                    <button 
+                                    <button
                                         onClick={resetToHome}
                                         className="p-2 hover:bg-stone-100 rounded-full transition-colors text-stone-400 hover:text-stone-900"
                                         title="Back to Home"
