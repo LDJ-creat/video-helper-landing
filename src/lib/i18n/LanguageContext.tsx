@@ -19,11 +19,19 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>("en");
 
-  // Load from localStorage if available
+  // Load from localStorage if available, otherwise detect browser language
   useEffect(() => {
     const saved = localStorage.getItem("locale") as Locale;
     if (saved && (saved === "en" || saved === "zh")) {
       setLocale(saved);
+    } else {
+      // Detect browser language
+      const browserLang = navigator.language.toLowerCase();
+      if (browserLang.startsWith("zh")) {
+        setLocale("zh");
+      } else {
+        setLocale("en");
+      }
     }
   }, []);
 
