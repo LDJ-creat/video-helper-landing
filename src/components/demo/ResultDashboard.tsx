@@ -1,14 +1,14 @@
 "use client";
 
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useState, useRef, useCallback, useId } from "react";
 import { VideoPlayer, VideoPlayerRef } from "../features/player/VideoPlayer";
 import { MindmapEditor } from "../features/editor/MindmapEditor";
 import { NoteEditor, NoteEditorRef } from "../features/editor/NoteEditor";
-import { FloatingPlayer } from "../features/player/FloatingPlayer";
+import { FloatingPlayer, type FloatingPlayerRef } from "../features/player/FloatingPlayer";
 import { AIChat } from "../features/editor/AIChat";
 import { ExercisesCanvas } from "../features/editor/ExercisesCanvas";
 import { ContentBlock, Mindmap } from "@/lib/contracts/resultTypes";
-import { BookOpen, Network, MessageSquare, BrainCircuit, Layout } from "lucide-react";
+import { MessageSquare, BrainCircuit, Layout } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 interface ResultDashboardProps {
@@ -20,30 +20,52 @@ interface ResultDashboardProps {
 }
 
 export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
-    const { t } = useLanguage();
+    const { locale, t } = useLanguage();
     const [activeTab, setActiveTab] = useState<"mindmap" | "chat" | "exercises">("mindmap");
     const [isFloatingVisible, setIsFloatingVisible] = useState(false);
     const [isDismissed, setIsDismissed] = useState(false);
     
     const videoPlayerRef = useRef<VideoPlayerRef>(null);
+    const floatingPlayerRef = useRef<FloatingPlayerRef>(null);
     const noteEditorRef = useRef<NoteEditorRef>(null);
     const playerContainerRef = useRef<HTMLDivElement>(null);
     const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null);
+
+    const debugId = useId();
+    const log = useCallback((...args: unknown[]) => {
+        console.log("[ResultDashboard]", debugId, ...args);
+    }, [debugId]);
 
     const videoPlayerCallbackRef = useCallback((instance: VideoPlayerRef | null) => {
         videoPlayerRef.current = instance;
         const element = instance?.getVideoElement() ?? null;
         setVideoElement(element);
-    }, []);
+
+        log("VideoPlayer ref", {
+            hasInstance: !!instance,
+            hasVideoElement: !!element,
+            src: element?.currentSrc || element?.src,
+        });
+    }, [log]);
 
     // Intersection Observer for Floating Player
     const playerContainerCallbackRef = useCallback((element: HTMLDivElement | null) => {
         if (!element) return;
         const observer = new IntersectionObserver(
             ([entry]) => {
+                log("IO", {
+                    isIntersecting: entry.isIntersecting,
+                    top: Math.round(entry.boundingClientRect.top),
+                    bottom: Math.round(entry.boundingClientRect.bottom),
+                    ratio: entry.intersectionRatio,
+                    dismissed: isDismissed,
+                });
+
                 if (!entry.isIntersecting && entry.boundingClientRect.top < 0 && !isDismissed) {
+                    log("set floating visible = true");
                     setIsFloatingVisible(true);
                 } else if (entry.isIntersecting) {
+                    log("set floating visible = false");
                     setIsFloatingVisible(false);
                 }
             },
@@ -51,7 +73,7 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
         );
         observer.observe(element);
         return () => observer.disconnect();
-    }, [isDismissed]);
+    }, [isDismissed, log]);
 
     // Data Mapping
     const processedContentBlocks = data.content_blocks.map(block => ({
@@ -74,6 +96,19 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
     };
 
     const handleSeek = (timeMs: number) => {
+        // When the floating player is visible, drive playback via the floating mirror.
+        // Otherwise, drive the main VideoPlayer.
+        if (isFloatingVisible) {
+            const timeSeconds = timeMs / 1000;
+
+            log("navigate -> floating", { timeMs, timeSeconds });
+            floatingPlayerRef.current?.seekToSeconds(timeSeconds);
+            floatingPlayerRef.current?.play();
+            return;
+        }
+
+        log("navigate -> main", { timeMs });
+
         videoPlayerRef.current?.seekTo(timeMs);
         videoPlayerRef.current?.play();
     };
@@ -123,6 +158,7 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
                 <div className="flex-1 relative overflow-hidden">
                     {activeTab === "mindmap" && (
                         <MindmapEditor
+                            key={`mindmap-${locale}`}
                             projectId={projectId}
                             resultId="demo"
                             initialMindmap={data.mindmap}
@@ -150,8 +186,9 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
                 </div>
 
                 {/* Note Editor */}
-                <div className="bg-white rounded-xl border border-stone-200 shadow-sm flex-none flex flex-col min-h-[500px]">
+                <div className="bg-white rounded-xl border border-stone-200 shadow-sm flex-none flex flex-col min-h-125">
                     <NoteEditor
+                        key={`note-${locale}`}
                         ref={noteEditorRef}
                         projectId={projectId}
                         resultId="demo"
@@ -163,6 +200,7 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
 
             {/* Floating Player */}
             <FloatingPlayer
+                ref={floatingPlayerRef}
                 videoElement={videoElement}
                 isVisible={isFloatingVisible}
                 onExpand={handleExpand}

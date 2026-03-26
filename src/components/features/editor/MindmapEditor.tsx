@@ -160,8 +160,7 @@ export function MindmapEditor({
     const hasPendingChangesRef = useRef(false);
     const saveHandlerRef = useRef<(() => Promise<void>) | undefined>(undefined);
 
-    const memoNodeTypes = useMemo(() => nodeTypes, []);
-    const memoEdgeTypes = useMemo(() => edgeTypes, []);
+
 
     const [contextMenu, setContextMenu] = useState<{
         nodeId: string;
@@ -494,8 +493,8 @@ export function MindmapEditor({
                     onNodeClick={onNodeClick}
                     onNodeDoubleClick={onNodeDoubleClick}
                     onPaneClick={onPaneClick}
-                    nodeTypes={memoNodeTypes}
-                    edgeTypes={memoEdgeTypes}
+                    nodeTypes={nodeTypes}
+                    edgeTypes={edgeTypes}
                     fitView
                     attributionPosition="bottom-left"
                 >
