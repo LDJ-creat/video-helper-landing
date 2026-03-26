@@ -27,6 +27,8 @@ export function ExercisesCanvas() {
         setQuizFinished(false);
         setAnswers({});
         setCurrentQuestionIndex(0);
+        setSelectedOption(null);
+        setShowFeedback(false);
         
         // Simulate generation
         await new Promise(resolve => setTimeout(resolve, 1500));
