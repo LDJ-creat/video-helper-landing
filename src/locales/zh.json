@@ -1,0 +1,85 @@
+{
+  "nav": {
+    "github": "GitHub",
+    "download": "下载"
+  },
+  "hero": {
+    "badge": "AI 视频智能学习助手",
+    "title1": "将任何视频转化为",
+    "title2": "高效结构化知识",
+    "description": "自动提取思维导图、详细笔记和核心要点，让你轻松从教学视频和教程中深度学习。",
+    "startBtn": "立即体验",
+    "demoCheck": "查看互动演示"
+  },
+  "analyzing": {
+    "s1": "正在连接视频源...",
+    "s2": "正在分析音频与视觉特征...",
+    "s3": "正在提取核心知识点...",
+    "s4": "正在生成结构化思维导图...",
+    "s5": "正在优化互动笔记...",
+    "s6": "准备就绪！"
+  },
+  "demo": {
+    "backBtn": "返回首页",
+    "title": "互动演示：Kubernetes 核心原理",
+    "subtitle": "体验 Video-Helper 如何将复杂的视频内容转化为直观、结构化的知识体系。",
+    "downloadApp": "下载客户端 开启高效学习"
+  },
+  "features": {
+    "mindmaps": {
+      "title": "互动思维导图",
+      "desc": "知识结构自动可视化，支持一键定位核心概念，让复杂内容一目了然。"
+    },
+    "notes": {
+      "title": "结构化笔记",
+      "desc": "带有时间戳和精彩截图的详尽笔记，完美支持深度复习与快速回顾。"
+    },
+    "interaction": {
+      "title": "AI 问答与测评",
+      "desc": "基于视频上下文的智能对话，结合自动生成的练习题，打造全方位的学习闭环。"
+    }
+  },
+  "dashboard": {
+    "mindmap": "知识导图",
+    "chat": "AI 助手",
+    "exercises": "知识测评"
+  },
+  "chat": {
+    "header": "AI 学习助手 (Demo)",
+    "placeholder": "询问关于 Kubernetes 的问题..."
+  },
+  "exercises": {
+    "history": "练习历史 (Demo)",
+    "startNew": "开始新练习",
+    "score": "分",
+    "finished": "练习完成!",
+    "correctCount": "你答对了 {correct} / {total} 道题目",
+    "tryAgain": "再次练习",
+    "canvasTitle": "知识测评",
+    "canvasDesc": "基于视频内容生成的智能测试题，助你快速检测掌握程度。",
+    "generateBtn": "生成练习题",
+    "generating": "AI 正在根据视频内容出题...",
+    "restart": "重新开始",
+    "explanation": "解析",
+    "submit": "提交答案",
+    "done": "完成",
+    "next": "下一题"
+  },
+  "editor": {
+    "title": "互动摘要",
+    "mindmapTitle": "思维导图视图",
+    "jumpToVideo": "跳转至视频",
+    "saving": "保存中...",
+    "saved": "已保存",
+    "saveFailed": "保存失败",
+    "loading": "加载中...",
+    "newNode": "新节点",
+    "newRootNode": "新中心主题",
+    "addRoot": "添加主题",
+    "addChild": "添加子主题",
+    "deleteNode": "删除主题"
+  },
+  "footer": {
+    "tagline": "专为视觉学习者与深度思考者打造。"
+  }
+}

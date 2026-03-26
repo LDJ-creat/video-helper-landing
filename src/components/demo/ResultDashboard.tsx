@@ -9,6 +9,7 @@ import { AIChat } from "../features/editor/AIChat";
 import { ExercisesCanvas } from "../features/editor/ExercisesCanvas";
 import { ContentBlock, Mindmap } from "@/lib/contracts/resultTypes";
 import { BookOpen, Network, MessageSquare, BrainCircuit, Layout } from "lucide-react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 interface ResultDashboardProps {
     data: {
@@ -19,6 +20,7 @@ interface ResultDashboardProps {
 }
 
 export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
+    const { t } = useLanguage();
     const [activeTab, setActiveTab] = useState<"mindmap" | "chat" | "exercises">("mindmap");
     const [isFloatingVisible, setIsFloatingVisible] = useState(false);
     const [isDismissed, setIsDismissed] = useState(false);
@@ -95,7 +97,7 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
                             : "border-transparent text-stone-600 hover:text-stone-900 hover:bg-stone-100"
                         }`}
                     >
-                        <BrainCircuit className="w-4 h-4" /> 知识导图
+                        <BrainCircuit className="w-4 h-4" /> {t("dashboard.mindmap")}
                     </button>
                     <button
                         onClick={() => setActiveTab("chat")}
@@ -104,7 +106,7 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
                             : "border-transparent text-stone-600 hover:text-stone-900 hover:bg-stone-100"
                         }`}
                     >
-                        <MessageSquare className="w-4 h-4" /> AI 问答
+                        <MessageSquare className="w-4 h-4" /> {t("dashboard.chat")}
                     </button>
                     <button
                         onClick={() => setActiveTab("exercises")}
@@ -113,7 +115,7 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
                             : "border-transparent text-stone-600 hover:text-stone-900 hover:bg-stone-100"
                         }`}
                     >
-                        <Layout className="w-4 h-4" /> 练习画布
+                        <Layout className="w-4 h-4" /> {t("dashboard.exercises")}
                     </button>
                 </div>
 

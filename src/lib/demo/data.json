@@ -7,181 +7,387 @@
         "label": "Kubernetes 核心原理",
         "level": 0,
         "data": {},
-        "position": { "x": 0, "y": 825 }
+        "position": {
+          "x": 0,
+          "y": 825
+        }
       },
       {
         "id": "topic-0",
         "type": "topic",
         "label": "引入背景与核心价值",
         "level": 1,
-        "data": { "targetBlockId": "b0" },
-        "position": { "x": 300, "y": 75 }
+        "data": {
+          "targetBlockId": "b0"
+        },
+        "position": {
+          "x": 300,
+          "y": 75
+        }
       },
       {
         "id": "topic-1",
         "type": "topic",
         "label": "集群架构设计",
         "level": 1,
-        "data": { "targetBlockId": "b1" },
-        "position": { "x": 300, "y": 375 }
+        "data": {
+          "targetBlockId": "b1"
+        },
+        "position": {
+          "x": 300,
+          "y": 375
+        }
       },
       {
         "id": "topic-2",
         "type": "topic",
         "label": "工作节点与Pod",
         "level": 1,
-        "data": { "targetBlockId": "b2" },
-        "position": { "x": 300, "y": 675 }
+        "data": {
+          "targetBlockId": "b2"
+        },
+        "position": {
+          "x": 300,
+          "y": 675
+        }
       },
       {
         "id": "topic-3",
         "type": "topic",
         "label": "服务暴露与网络",
         "level": 1,
-        "data": { "targetBlockId": "b3" },
-        "position": { "x": 300, "y": 975 }
+        "data": {
+          "targetBlockId": "b3"
+        },
+        "position": {
+          "x": 300,
+          "y": 975
+        }
       },
       {
         "id": "topic-4",
         "type": "topic",
         "label": "完整工作流程",
         "level": 1,
-        "data": { "targetBlockId": "b4" },
-        "position": { "x": 300, "y": 1350 }
+        "data": {
+          "targetBlockId": "b4"
+        },
+        "position": {
+          "x": 300,
+          "y": 1350
+        }
       },
       {
         "id": "topic-5",
         "type": "topic",
         "label": "工程实践价值",
         "level": 1,
-        "data": { "targetBlockId": "b5" },
-        "position": { "x": 300, "y": 1725 }
+        "data": {
+          "targetBlockId": "b5"
+        },
+        "position": {
+          "x": 300,
+          "y": 1725
+        }
       },
       {
         "id": "detail-0-0",
         "type": "detail",
         "label": "手动运维痛点：多服务器+高频更新→效率低下",
         "level": 2,
-        "data": { "targetBlockId": "b0", "targetHighlightId": "h0-0" },
-        "position": { "x": 600, "y": 0 }
+        "data": {
+          "targetBlockId": "b0",
+          "targetHighlightId": "h0-0"
+        },
+        "position": {
+          "x": 600,
+          "y": 0
+        }
       },
       {
         "id": "detail-0-1",
         "type": "detail",
         "label": "K8S核心能力：声明式配置 + 自动扩缩容",
         "level": 2,
-        "data": { "targetBlockId": "b0", "targetHighlightId": "h0-1" },
-        "position": { "x": 600, "y": 150 }
+        "data": {
+          "targetBlockId": "b0",
+          "targetHighlightId": "h0-1"
+        },
+        "position": {
+          "x": 600,
+          "y": 150
+        }
       },
       {
         "id": "detail-1-0",
         "type": "detail",
         "label": "控制平面 vs 工作节点：决策层与执行层分离",
         "level": 2,
-        "data": { "targetBlockId": "b1", "targetHighlightId": "h1-0" },
-        "position": { "x": 600, "y": 300 }
+        "data": {
+          "targetBlockId": "b1",
+          "targetHighlightId": "h1-0"
+        },
+        "position": {
+          "x": 600,
+          "y": 300
+        }
       },
       {
         "id": "detail-1-1",
         "type": "detail",
         "label": "控制平面四大组件：API Server、Controller Manager、Scheduler、etcd",
         "level": 2,
-        "data": { "targetBlockId": "b1", "targetHighlightId": "h1-1" },
-        "position": { "x": 600, "y": 450 }
+        "data": {
+          "targetBlockId": "b1",
+          "targetHighlightId": "h1-1"
+        },
+        "position": {
+          "x": 600,
+          "y": 450
+        }
       },
       {
         "id": "detail-2-0",
         "type": "detail",
         "label": "Node组成：Kubelet + Container Runtime（如Docker）",
         "level": 2,
-        "data": { "targetBlockId": "b2", "targetHighlightId": "h2-0" },
-        "position": { "x": 600, "y": 600 }
+        "data": {
+          "targetBlockId": "b2",
+          "targetHighlightId": "h2-0"
+        },
+        "position": {
+          "x": 600,
+          "y": 600
+        }
       },
       {
         "id": "detail-2-1",
         "type": "detail",
         "label": "Pod是最小调度单元：封装容器、共享网络与存储",
         "level": 2,
-        "data": { "targetBlockId": "b2", "targetHighlightId": "h2-1" },
-        "position": { "x": 600, "y": 750 }
+        "data": {
+          "targetBlockId": "b2",
+          "targetHighlightId": "h2-1"
+        },
+        "position": {
+          "x": 600,
+          "y": 750
+        }
       },
       {
         "id": "detail-3-0",
         "type": "detail",
         "label": "Service提供稳定入口，实现服务发现与负载均衡",
         "level": 2,
-        "data": { "targetBlockId": "b3", "targetHighlightId": "h3-0" },
-        "position": { "x": 600, "y": 900 }
+        "data": {
+          "targetBlockId": "b3",
+          "targetHighlightId": "h3-0"
+        },
+        "position": {
+          "x": 600,
+          "y": 900
+        }
       },
       {
         "id": "detail-3-1",
         "type": "detail",
         "label": "kube-proxy保障集群内网络通信",
         "level": 2,
-        "data": { "targetBlockId": "b3", "targetHighlightId": "h3-1" },
-        "position": { "x": 600, "y": 1050 }
+        "data": {
+          "targetBlockId": "b3",
+          "targetHighlightId": "h3-1"
+        },
+        "position": {
+          "x": 600,
+          "y": 1050
+        }
       },
       {
         "id": "detail-4-0",
         "type": "detail",
         "label": "kubectl是标准CLI工具，基于YAML声明式操作",
         "level": 2,
-        "data": { "targetBlockId": "b4", "targetHighlightId": "h4-0" },
-        "position": { "x": 600, "y": 1200 }
+        "data": {
+          "targetBlockId": "b4",
+          "targetHighlightId": "h4-0"
+        },
+        "position": {
+          "x": 600,
+          "y": 1200
+        }
       },
       {
         "id": "detail-4-1",
         "type": "detail",
         "label": "部署全流程：YAML → API Server → etcd → Scheduler → Kubelet → 容器运行",
         "level": 2,
-        "data": { "targetBlockId": "b4", "targetHighlightId": "h4-1" },
-        "position": { "x": 600, "y": 1350 }
+        "data": {
+          "targetBlockId": "b4",
+          "targetHighlightId": "h4-1"
+        },
+        "position": {
+          "x": 600,
+          "y": 1350
+        }
       },
       {
         "id": "detail-4-2",
         "type": "detail",
         "label": "外部请求经Service自动路由至Pod，解耦用户与基础设施",
         "level": 2,
-        "data": { "targetBlockId": "b4", "targetHighlightId": "h4-2" },
-        "position": { "x": 600, "y": 1500 }
+        "data": {
+          "targetBlockId": "b4",
+          "targetHighlightId": "h4-2"
+        },
+        "position": {
+          "x": 600,
+          "y": 1500
+        }
       },
       {
         "id": "detail-5-0",
         "type": "detail",
         "label": "提升研发效能：标准化YAML替代手工命令，支撑规模化运维",
         "level": 2,
-        "data": { "targetBlockId": "b5", "targetHighlightId": "h5-0" },
-        "position": { "x": 600, "y": 1650 }
+        "data": {
+          "targetBlockId": "b5",
+          "targetHighlightId": "h5-0"
+        },
+        "position": {
+          "x": 600,
+          "y": 1650
+        }
       },
       {
         "id": "detail-5-1",
         "type": "detail",
         "label": "本节为K8S原理全景概览，涵盖架构、核心对象与典型流程",
         "level": 2,
-        "data": { "targetBlockId": "b5", "targetHighlightId": "h5-1" },
-        "position": { "x": 600, "y": 1800 }
+        "data": {
+          "targetBlockId": "b5",
+          "targetHighlightId": "h5-1"
+        },
+        "position": {
+          "x": 600,
+          "y": 1800
+        }
       }
     ],
     "edges": [
-      { "id": "e0", "source": "root", "target": "topic-0", "label": null },
-      { "id": "e1", "source": "root", "target": "topic-1", "label": null },
-      { "id": "e2", "source": "root", "target": "topic-2", "label": null },
-      { "id": "e3", "source": "root", "target": "topic-3", "label": null },
-      { "id": "e4", "source": "root", "target": "topic-4", "label": null },
-      { "id": "e5", "source": "root", "target": "topic-5", "label": null },
-      { "id": "e6", "source": "topic-0", "target": "detail-0-0", "label": null },
-      { "id": "e7", "source": "topic-0", "target": "detail-0-1", "label": null },
-      { "id": "e8", "source": "topic-1", "target": "detail-1-0", "label": null },
-      { "id": "e9", "source": "topic-1", "target": "detail-1-1", "label": null },
-      { "id": "e10", "source": "topic-2", "target": "detail-2-0", "label": null },
-      { "id": "e11", "source": "topic-2", "target": "detail-2-1", "label": null },
-      { "id": "e12", "source": "topic-3", "target": "detail-3-0", "label": null },
-      { "id": "e13", "source": "topic-3", "target": "detail-3-1", "label": null },
-      { "id": "e14", "source": "topic-4", "target": "detail-4-0", "label": null },
-      { "id": "e15", "source": "topic-4", "target": "detail-4-1", "label": null },
-      { "id": "e16", "source": "topic-4", "target": "detail-4-2", "label": null },
-      { "id": "e17", "source": "topic-5", "target": "detail-5-0", "label": null },
-      { "id": "e18", "source": "topic-5", "target": "detail-5-1", "label": null }
+      {
+        "id": "e0",
+        "source": "root",
+        "target": "topic-0",
+        "label": null
+      },
+      {
+        "id": "e1",
+        "source": "root",
+        "target": "topic-1",
+        "label": null
+      },
+      {
+        "id": "e2",
+        "source": "root",
+        "target": "topic-2",
+        "label": null
+      },
+      {
+        "id": "e3",
+        "source": "root",
+        "target": "topic-3",
+        "label": null
+      },
+      {
+        "id": "e4",
+        "source": "root",
+        "target": "topic-4",
+        "label": null
+      },
+      {
+        "id": "e5",
+        "source": "root",
+        "target": "topic-5",
+        "label": null
+      },
+      {
+        "id": "e6",
+        "source": "topic-0",
+        "target": "detail-0-0",
+        "label": null
+      },
+      {
+        "id": "e7",
+        "source": "topic-0",
+        "target": "detail-0-1",
+        "label": null
+      },
+      {
+        "id": "e8",
+        "source": "topic-1",
+        "target": "detail-1-0",
+        "label": null
+      },
+      {
+        "id": "e9",
+        "source": "topic-1",
+        "target": "detail-1-1",
+        "label": null
+      },
+      {
+        "id": "e10",
+        "source": "topic-2",
+        "target": "detail-2-0",
+        "label": null
+      },
+      {
+        "id": "e11",
+        "source": "topic-2",
+        "target": "detail-2-1",
+        "label": null
+      },
+      {
+        "id": "e12",
+        "source": "topic-3",
+        "target": "detail-3-0",
+        "label": null
+      },
+      {
+        "id": "e13",
+        "source": "topic-3",
+        "target": "detail-3-1",
+        "label": null
+      },
+      {
+        "id": "e14",
+        "source": "topic-4",
+        "target": "detail-4-0",
+        "label": null
+      },
+      {
+        "id": "e15",
+        "source": "topic-4",
+        "target": "detail-4-1",
+        "label": null
+      },
+      {
+        "id": "e16",
+        "source": "topic-4",
+        "target": "detail-4-2",
+        "label": null
+      },
+      {
+        "id": "e17",
+        "source": "topic-5",
+        "target": "detail-5-0",
+        "label": null
+      },
+      {
+        "id": "e18",
+        "source": "topic-5",
+        "target": "detail-5-1",
+        "label": null
+      }
     ]
   },
   "content_blocks": [
@@ -357,52 +563,92 @@
     }
   ],
   "asset_refs": [
-    { "assetId": "4a69328e-34de-45f3-a0b2-24bad6083fda", "kind": "video" },
-    { "assetId": "521a93ed-1755-4702-b6d9-6029e641c4f0", "kind": "screenshot" },
-    { "assetId": "232b3b7d-9833-416c-8051-caad9f1b12b9", "kind": "screenshot" }
+    {
+      "assetId": "4a69328e-34de-45f3-a0b2-24bad6083fda",
+      "kind": "video"
+    },
+    {
+      "assetId": "521a93ed-1755-4702-b6d9-6029e641c4f0",
+      "kind": "screenshot"
+    },
+    {
+      "assetId": "232b3b7d-9833-416c-8051-caad9f1b12b9",
+      "kind": "screenshot"
+    }
   ],
   "chat": {
     "initialMessages": [
-      { "id": "m1", "role": "assistant", "content": "你好！我是你的 AI 学习助手。关于这段 Kubernetes 核心原理的视频，你有什么想问的吗？" }
+      {
+        "id": "m1",
+        "role": "assistant",
+        "content": "你好！我是你的 AI 学习助手。关于这段 Kubernetes 核心原理的视频，你有什么想问的吗？"
+      }
     ],
     "mockResponses": [
       {
-        "keywords": ["什么是 Pod", "pod"],
+        "keywords": [
+          "什么是 Pod",
+          "pod"
+        ],
         "response": "在 Kubernetes 中，**Pod** 是最小的可调度单位。它可以包含一个或多个容器，这些容器共享网络和存储资源。你可以把它看作是承载容器的“豌豆荚”。"
       },
       {
-        "keywords": ["核心组件", "架构"],
+        "keywords": [
+          "核心组件",
+          "架构"
+        ],
         "response": "Kubernetes 的架构主要分为两部分：\n1. **控制平面 (Control Plane)**: 负责集群决策，组件包括 API Server, Scheduler, Controller Manager 和 etcd。\n2. **工作节点 (Node)**: 负责运行容器，组件包括 Kubelet, kube-proxy 和 容器运行时。"
       },
       {
-        "keywords": ["etcd"],
+        "keywords": [
+          "etcd"
+        ],
         "response": "**etcd** 是 Kubernetes 的“大脑记忆”。它是一个分布式的键值存储库，用于持久化地存储集群的所有配置数据和状态信息。"
       }
     ],
-    "defaultResponse": "这是一个非常好的问题！在 Kubernetes 的世界里，理解组件之间的协作是关键。建议你可以再观察一下视频中关于“部署流程”的讲解。"
+    "defaultResponse": "[默认回复] 这是一个非常好的问题！在 Kubernetes 的世界里，理解组件之间的协作是关键。建议你可以再观察一下视频中关于“部署流程”的讲解。"
   },
   "exercises": {
     "sessions": [
-      { "id": "demo-session-1", "updatedAtMs": 1711248000000, "score": 100 }
+      {
+        "id": "demo-session-1",
+        "updatedAtMs": 1711248000000,
+        "score": 100
+      }
     ],
     "questions": [
       {
         "question": "Kubernetes 中最小的可调度单元是什么？",
-        "options": ["Container", "Pod", "Node", "Service"],
+        "options": [
+          "Container",
+          "Pod",
+          "Node",
+          "Service"
+        ],
         "correctAnswer": "Pod",
         "explanation": "Pod 是 Kubernetes 中的最小物理单元，它可以包含一个或多个容器，共享相同的网络命名空间和存储卷。",
         "questionHash": "q1"
       },
       {
         "question": "以下哪个组件负责将 Pod 调度到合适的节点上？",
-        "options": ["API Server", "Controller Manager", "Scheduler", "etcd"],
+        "options": [
+          "API Server",
+          "Controller Manager",
+          "Scheduler",
+          "etcd"
+        ],
         "correctAnswer": "Scheduler",
         "explanation": "Scheduler 负责监视新创建的、未指定运行节点的 Pod，并为它们选择一个最佳节点。",
         "questionHash": "q2"
       },
       {
         "question": "etcd 在 Kubernetes 集群中扮演什么角色？",
-        "options": ["容器运行时", "网络代理", "持久化键值存储", "命令行工具"],
+        "options": [
+          "容器运行时",
+          "网络代理",
+          "持久化键值存储",
+          "命令行工具"
+        ],
         "correctAnswer": "持久化键值存储",
         "explanation": "etcd 用于存储 Kubernetes 集群的所有状态数据和配置信息。",
         "questionHash": "q3"

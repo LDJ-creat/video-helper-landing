@@ -1,6 +1,6 @@
 "use client";
 
-import { useEditor, EditorContent, JSONContent, ReactNodeViewRenderer, NodeViewWrapper, NodeViewContent } from "@tiptap/react";
+import { useEditor, EditorContent, JSONContent, ReactNodeViewRenderer, NodeViewWrapper, NodeViewContent, Extension } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Heading } from '@tiptap/extension-heading';
 import { Paragraph } from '@tiptap/extension-paragraph';
@@ -12,28 +12,10 @@ import { TaskItem } from '@tiptap/extension-task-item';
 import { Typography } from '@tiptap/extension-typography';
 import { Placeholder } from '@tiptap/extension-placeholder';
 import { TextAlign } from '@tiptap/extension-text-align';
-import { Extension } from '@tiptap/react';
-import { useEffect, useRef, useState, useCallback, useImperativeHandle, forwardRef } from "react";
+import { useMemo, useRef, useState, useCallback, useImperativeHandle, forwardRef } from "react";
 import { ContentBlock, Highlight, Keyframe } from "@/lib/contracts/resultTypes";
-import { TextSelection } from "@tiptap/pm/state";
 
-// Mock translations
-const t_mock = (key: string) => {
-    const messages: Record<string, string> = {
-        "jumpToVideo": "Jump to Video",
-        "addImage": "Add Keyframe",
-        "keyframe": "Keyframe Image",
-        "removeImage": "Remove Image",
-        "zoomedAlt": "Zoomed Keyframe",
-        "editorTitle": "Interactive Summary",
-        "words": "words",
-        "saving": "Saving...",
-        "saved": "Saved",
-        "saveFailed": "Save Failed",
-        "loading": "Loading editor..."
-    };
-    return messages[key] || key;
-};
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 const AUTOSAVE_DELAY_MS = 2000;
 
@@ -100,17 +82,20 @@ const EnterInParagraph = Extension.create({
 
 const NavigationExtension = Extension.create({
     name: 'navigation',
-    addStorage() { return { onNavigate: null as ((ms: number) => void) | null }; },
+    addOptions() {
+        return {
+            onNavigate: null as ((ms: number) => void) | null,
+        };
+    },
     addCommands() {
         return {
-            navigateToTime: (timeMs: number) => ({ editor }: any) => {
-                const navStorage = editor.storage?.navigation;
-                if (navStorage?.onNavigate) {
-                    navStorage.onNavigate(timeMs);
+            navigateToTime: (timeMs: number) => () => {
+                if (this.options.onNavigate) {
+                    this.options.onNavigate(timeMs);
                     return true;
                 }
                 return false;
-            }
+            },
         } as any;
     },
 });
@@ -118,6 +103,7 @@ const NavigationExtension = Extension.create({
 /* ── React Node Views ── */
 
 const HeadingBlock = ({ node, editor, HTMLAttributes }: any) => {
+    const { t } = useLanguage();
     const hasTime = node.attrs.startMs !== null && node.attrs.startMs !== undefined;
     const blockId = node?.attrs?.blockId as string | null | undefined;
 
@@ -132,8 +118,8 @@ const HeadingBlock = ({ node, editor, HTMLAttributes }: any) => {
                 className={`flex-shrink-0 w-8 flex justify-center items-center h-7 ${hasTime ? 'cursor-pointer' : 'pointer-events-none'}`}
             >
                 {hasTime && (
-                    <div className="p-1 rounded-full text-stone-300 hover:text-orange-500 hover:bg-orange-50 transition-all opacity-0 group-hover:opacity-100" 
-                        title={t_mock("jumpToVideo")} onClick={() => editor.commands.navigateToTime(node.attrs.startMs)}>
+                    <div className="p-1 rounded-full text-stone-300 hover:text-orange-500 hover:bg-orange-50 transition-all opacity-0 group-hover:opacity-100"
+                        title={t("editor.jumpToVideo")} onClick={() => editor.commands.navigateToTime(node.attrs.startMs)}>
                         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                     </div>
                 )}
@@ -144,6 +130,7 @@ const HeadingBlock = ({ node, editor, HTMLAttributes }: any) => {
 };
 
 const ParagraphBlock = ({ node, updateAttributes, editor, getPos, HTMLAttributes }: any) => {
+    const { t } = useLanguage();
     const highlightIndex = (() => {
         if (!editor || typeof getPos !== 'function') return null;
         try {
@@ -186,7 +173,7 @@ const ParagraphBlock = ({ node, updateAttributes, editor, getPos, HTMLAttributes
                         onClick={hasTime ? () => editor.commands.navigateToTime(node.attrs.timeMs) : undefined}
                     >
                         {hasTime && (
-                            <div className="p-1 rounded-full text-stone-400 hover:text-orange-600 hover:bg-orange-50 transition-all opacity-0 group-hover:opacity-100" title={t_mock("jumpToVideo")}>
+                            <div className="p-1 rounded-full text-stone-400 hover:text-orange-600 hover:bg-orange-50 transition-all opacity-0 group-hover:opacity-100" title={t("editor.jumpToVideo")}>
                                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                             </div>
                         )}
@@ -200,7 +187,7 @@ const ParagraphBlock = ({ node, updateAttributes, editor, getPos, HTMLAttributes
                                 <div key={kf.assetId || idx} className="relative group/image w-full max-w-2xl">
                                     <img
                                         src={kf.contentUrl}
-                                        alt={t_mock("keyframe")}
+                                        alt="Keyframe"
                                         className="rounded-lg border border-stone-200 shadow-sm w-full h-auto object-cover bg-stone-50 cursor-zoom-in hover:opacity-95 transition-opacity"
                                         draggable={false}
                                         onClick={() => setZoomedImage(kf.contentUrl)}
@@ -225,7 +212,7 @@ const ParagraphBlock = ({ node, updateAttributes, editor, getPos, HTMLAttributes
                 >
                     <img
                         src={zoomedImage}
-                        alt={t_mock("zoomedAlt")}
+                        alt="Zoomed Keyframe"
                         className="max-w-full max-h-full object-contain rounded-lg shadow-2xl cursor-zoom-out"
                         onClick={(e) => { e.stopPropagation(); setZoomedImage(null); }}
                     />
@@ -269,9 +256,15 @@ export const NoteEditor = forwardRef<NoteEditorRef, NoteEditorProps>(({
     onSaveError,
     onBlockNavigation,
 }, ref) => {
+    const { t } = useLanguage();
     const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
     const saveTimerRef = useRef<NodeJS.Timeout | null>(null);
     const hasPendingChangesRef = useRef(false);
+    const navigationExtension = useMemo(() => {
+        return NavigationExtension.configure({
+            onNavigate: onBlockNavigation ?? null,
+        });
+    }, [onBlockNavigation]);
 
     const animateScrollTop = useCallback((container: HTMLElement, targetTop: number, durationMs = 420) => {
         const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -287,11 +280,11 @@ export const NoteEditor = forwardRef<NoteEditorRef, NoteEditorProps>(({
     const editor = useEditor({
         immediatelyRender: false,
         extensions: [
-            StarterKit.configure({ heading: false, paragraph: false }),
+            StarterKit.configure({ heading: false, paragraph: false, link: false, underline: false }),
             CustomHeading,
             CustomParagraph,
             BlockAttributes,
-            NavigationExtension,
+            navigationExtension,
             EnterInParagraph,
             Underline, TiptapHighlight, Link, TaskList, TaskItem, Typography, Placeholder, TextAlign
         ],
@@ -313,12 +306,6 @@ export const NoteEditor = forwardRef<NoteEditorRef, NoteEditorProps>(({
             attributes: { class: "prose prose-stone prose-lg max-w-none focus:outline-none min-h-[300px] px-2 py-3 xl:px-4 xl:py-5" },
         },
     });
-
-    useEffect(() => {
-        if (editor && onBlockNavigation) {
-            (editor.storage as any).navigation.onNavigate = onBlockNavigation;
-        }
-    }, [editor, onBlockNavigation]);
 
     useImperativeHandle(ref, () => ({
         scrollToBlock: (blockId: string) => {
@@ -345,17 +332,17 @@ export const NoteEditor = forwardRef<NoteEditorRef, NoteEditorProps>(({
         },
     }));
 
-    if (!editor) return <div className="p-8 text-stone-400 font-sans">{t_mock("loading")}</div>;
+    if (!editor) return <div className="p-8 text-stone-400 font-sans">{t("editor.loading")}</div>;
 
     return (
         <div className="flex flex-col bg-white overflow-hidden rounded-xl border border-stone-200 shadow-sm font-sans h-full">
             <div className="flex items-center justify-between border-b border-stone-100 px-4 py-3 xl:px-6 xl:py-4 bg-white sticky top-0 z-10">
                 <div className="text-base xl:text-lg font-bold text-stone-800">
-                    {t_mock("editorTitle")}
+                    {t("editor.title")}
                 </div>
                 <div className="flex items-center gap-2 text-sm">
-                    {saveStatus === "saving" && <span className="text-stone-400">{t_mock("saving")}</span>}
-                    {saveStatus === "saved" && <span className="text-orange-600 flex items-center gap-1">✓ {t_mock("saved")}</span>}
+                    {saveStatus === "saving" && <span className="text-stone-400">{t("editor.saving")}</span>}
+                    {saveStatus === "saved" && <span className="text-orange-600 flex items-center gap-1">✓ {t("editor.saved")}</span>}
                 </div>
             </div>
             <div className="flex-1 overflow-y-auto bg-white no-scrollbar">

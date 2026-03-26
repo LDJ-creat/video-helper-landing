@@ -1,0 +1,89 @@
+{
+  "nav": {
+    "github": "GitHub",
+    "download": "Download"
+  },
+  "hero": {
+    "badge": "AI-Powered Video Learning Assistant",
+    "title1": "Transform Any Video into",
+    "title2": "Structured Knowledge",
+    "description": "Automatically extract mindmaps, detailed notes, and key insights from educational videos and tutorials with ease.",
+    "startBtn": "Get Started",
+    "demoCheck": "Try Interactive Demo"
+  },
+  "analyzing": {
+    "s1": "Connecting to video source...",
+    "s2": "Analyzing audio and visual cues...",
+    "s3": "Extracting key concepts...",
+    "s4": "Generating hierarchical mindmap...",
+    "s5": "Finalizing interactive notes...",
+    "s6": "Ready!"
+  },
+  "demo": {
+    "backBtn": "Back to Home",
+    "title": "Interactive Demo: Kubernetes Core Principles",
+    "subtitle": "See how Video-Helper transforms complex video content into visual and structured knowledge.",
+    "downloadApp": "Download App to Try It Yourself"
+  },
+  "features": {
+    "mindmaps": {
+      "title": "Interactive Mindmaps",
+      "desc": "Visualize the structure of complex topics automatically. Seamlessly navigate between key concepts with a single click."
+    },
+    "notes": {
+      "title": "Structured Notes",
+      "desc": "Access detailed, timestamped notes with integrated keyframe screenshots. Perfect for deep dives and quick revision.",
+      "aiGen": "AI-generated content",
+      "jumpToVideo": "Jump to Video",
+      "editorTitle": "Interactive Summary",
+      "loading": "Loading editor..."
+    },
+    "interaction": {
+      "title": "AI Q&A & Quizzes",
+      "desc": "Deepen your understanding with context-aware AI dialogue and auto-generated quizzes for a complete learning loop."
+    }
+  },
+  "dashboard": {
+    "mindmap": "Knowledge Map",
+    "chat": "AI Q&A",
+    "exercises": "Quiz Canvas"
+  },
+  "chat": {
+    "header": "AI Learning Assistant (Demo)",
+    "placeholder": "Ask a question about Kubernetes..."
+  },
+  "exercises": {
+    "history": "Practice History (Demo)",
+    "startNew": "Start New Practice",
+    "score": "points",
+    "finished": "Practice Finished!",
+    "correctCount": "You got {correct} / {total} questions correct",
+    "tryAgain": "Try Again",
+    "canvasTitle": "Quiz Canvas",
+    "canvasDesc": "AI-generated quizzes based on video content to help you test your understanding.",
+    "generateBtn": "Generate Quizzes",
+    "generating": "AI is generating questions based on video content...",
+    "restart": "Restart",
+    "explanation": "Explanation",
+    "submit": "Submit Answer",
+    "done": "Done",
+    "next": "Next Question"
+  },
+  "editor": {
+    "title": "Interactive Summary",
+    "mindmapTitle": "Mindmap View",
+    "jumpToVideo": "Jump to Video",
+    "saving": "Saving...",
+    "saved": "Saved",
+    "saveFailed": "Save Failed",
+    "loading": "Loading...",
+    "newNode": "New Node",
+    "newRootNode": "New Central Topic",
+    "addRoot": "Add Topic",
+    "addChild": "Add Subtopic",
+    "deleteNode": "Delete Topic"
+  },
+  "footer": {
+    "tagline": "Designed for visual learners and deep thinkers."
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ReactFlow, {
     Node,
     Edge,
@@ -23,22 +23,7 @@ import "reactflow/dist/style.css";
 import dagre from 'dagre';
 import { Mindmap } from "@/lib/contracts/resultTypes";
 
-// Mock translations
-const t = (key: string) => {
-    const messages: Record<string, string> = {
-        "newNode": "New Node",
-        "newRootNode": "New Central Topic",
-        "editorTitle": "Mindmap View",
-        "addRoot": "Add Topic",
-        "saving": "Saving...",
-        "saved": "Changes Saved",
-        "saveFailed": "Save Failed",
-        "addChild": "Add Subtopic",
-        "deleteNode": "Delete Topic",
-        "loading": "Loading mindmap..."
-    };
-    return messages[key] || key;
-};
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 const AUTOSAVE_DELAY_MS = 1200;
 
@@ -127,6 +112,8 @@ const nodeTypes: NodeTypes = {
     stickyNote: StickyNoteNode,
 };
 
+const edgeTypes = {};
+
 function getLayoutedElements(nodes: Node[], edges: Edge[]): Node[] {
     const dagreGraph = new dagre.graphlib.Graph();
     dagreGraph.setDefaultEdgeLabel(() => ({}));
@@ -166,11 +153,15 @@ export function MindmapEditor({
     onSaveError,
     onNodeNavigation,
 }: MindmapEditorProps) {
+    const { t } = useLanguage();
     const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
     const saveTimerRef = useRef<NodeJS.Timeout | null>(null);
     const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
     const hasPendingChangesRef = useRef(false);
     const saveHandlerRef = useRef<(() => Promise<void>) | undefined>(undefined);
+
+    const memoNodeTypes = useMemo(() => nodeTypes, []);
+    const memoEdgeTypes = useMemo(() => edgeTypes, []);
 
     const [contextMenu, setContextMenu] = useState<{
         nodeId: string;
@@ -194,7 +185,7 @@ export function MindmapEditor({
             type: "stickyNote",
             position: (node as any).position || { x: 0, y: 0 },
             data: {
-                label: node.label || (node.data as any)?.label || "New Node",
+                label: node.label || (node.data as any)?.label || t("editor.newNode"),
                 targetBlockId: node.data?.targetBlockId,
                 targetHighlightId: node.data?.targetHighlightId,
                 nodeType: nodeType,
@@ -300,7 +291,7 @@ export function MindmapEditor({
                 y: parentNode.position.y + 50
             },
             data: {
-                label: t("newNode"),
+                label: t("editor.newNode"),
                 onLabelChange: handleLabelChange
             }
         };
@@ -326,7 +317,7 @@ export function MindmapEditor({
             if (saveHandlerRef.current) saveHandlerRef.current();
         }, AUTOSAVE_DELAY_MS);
         setContextMenu(null);
-    }, [handleLabelChange]);
+    }, [handleLabelChange, t]);
 
     const handleAddRootNode = useCallback(() => {
         const timestamp = Date.now();
@@ -343,7 +334,7 @@ export function MindmapEditor({
                 y: maxY + 200
             },
             data: {
-                label: t("newRootNode"),
+                label: t("editor.newRootNode"),
                 onLabelChange: handleLabelChange
             }
         };
@@ -354,7 +345,7 @@ export function MindmapEditor({
         saveTimerRef.current = setTimeout(() => {
             if (saveHandlerRef.current) saveHandlerRef.current();
         }, AUTOSAVE_DELAY_MS);
-    }, [handleLabelChange]);
+    }, [handleLabelChange, t]);
 
     const onNodesChange = useCallback((changes: NodeChange[]) => {
         setNodes((nds) => applyNodeChanges(changes, nds));
@@ -480,15 +471,15 @@ export function MindmapEditor({
         <div className="flex flex-col h-full bg-stone-50 font-sans no-scrollbar">
             <div className="flex items-center justify-between bg-white border-b border-stone-200 px-4 py-2 2xl:px-8 2xl:py-4">
                 <div className="flex items-center gap-4">
-                    <div className="text-sm 2xl:text-lg text-stone-600 font-medium">{t("editorTitle")}</div>
+                    <div className="text-sm 2xl:text-lg text-stone-600 font-medium">{t("editor.mindmapTitle")}</div>
                     <div className="flex items-center gap-2">
-                        <button onClick={handleAddRootNode} className="px-3 py-1 2xl:px-5 2xl:py-2 text-sm 2xl:text-lg bg-orange-500 text-white rounded 2xl:rounded-md hover:bg-orange-600 transition-colors font-medium">{t("addRoot")}</button>
+                        <button onClick={handleAddRootNode} className="px-3 py-1 2xl:px-5 2xl:py-2 text-sm 2xl:text-lg bg-orange-500 text-white rounded 2xl:rounded-md hover:bg-orange-600 transition-colors font-medium">{t("editor.addRoot")}</button>
                     </div>
                 </div>
                 <div className="flex items-center gap-2 text-sm 2xl:text-lg font-medium">
-                    {saveStatus === "saving" && <span className="text-stone-500">{t("saving")}</span>}
-                    {saveStatus === "saved" && <span className="text-green-600">{t("saved")}</span>}
-                    {saveStatus === "error" && <span className="text-rose-600">{t("saveFailed")}</span>}
+                    {saveStatus === "saving" && <span className="text-stone-500">{t("editor.saving")}</span>}
+                    {saveStatus === "saved" && <span className="text-green-600">{t("editor.saved")}</span>}
+                    {saveStatus === "error" && <span className="text-rose-600">{t("editor.saveFailed")}</span>}
                 </div>
             </div>
 
@@ -503,7 +494,8 @@ export function MindmapEditor({
                     onNodeClick={onNodeClick}
                     onNodeDoubleClick={onNodeDoubleClick}
                     onPaneClick={onPaneClick}
-                    nodeTypes={nodeTypes}
+                    nodeTypes={memoNodeTypes}
+                    edgeTypes={memoEdgeTypes}
                     fitView
                     attributionPosition="bottom-left"
                 >
@@ -519,8 +511,8 @@ export function MindmapEditor({
                             style={{ position: 'fixed', top: contextMenu.y, left: contextMenu.x, zIndex: 50 }}
                             className="bg-white shadow-lg rounded-lg border border-stone-200 py-1 min-w-[160px] font-sans"
                         >
-                            <button onClick={() => handleAddChildNode(contextMenu.nodeId)} className="w-full text-left px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">{t("addChild")}</button>
-                            <button onClick={() => handleDeleteNode(contextMenu.nodeId)} className="w-full text-left px-4 py-2 text-sm text-rose-600 hover:bg-rose-50">{t("deleteNode")}</button>
+                            <button onClick={() => handleAddChildNode(contextMenu.nodeId)} className="w-full text-left px-4 py-2 text-sm text-stone-700 hover:bg-stone-100">{t("editor.addChild")}</button>
+                            <button onClick={() => handleDeleteNode(contextMenu.nodeId)} className="w-full text-left px-4 py-2 text-sm text-rose-600 hover:bg-rose-50">{t("editor.deleteNode")}</button>
                         </div>
                     </>
                 )}

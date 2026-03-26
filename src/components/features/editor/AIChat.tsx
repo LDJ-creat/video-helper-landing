@@ -3,9 +3,13 @@
 import { useState, useEffect, useRef } from "react";
 import { Send, Plus, MessageSquare, Loader2, Bot, User } from "lucide-react";
 import MarkdownRenderer from "@/components/shared/MarkdownRenderer";
-import demoData from "@/lib/demo/data.json";
+import demoDataZh from "@/lib/demo/data.json";
+import demoDataEn from "@/lib/demo/data-en.json";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 export function AIChat() {
+    const { locale, t } = useLanguage();
+    const demoData = locale === "zh" ? demoDataZh : demoDataEn;
     const [messages, setMessages] = useState(demoData.chat.initialMessages);
     const [input, setInput] = useState("");
     const [isStreaming, setIsStreaming] = useState(false);
@@ -70,7 +74,7 @@ export function AIChat() {
                 <div className="h-14 2xl:h-20 border-b border-stone-200 flex items-center px-4 2xl:px-8 justify-between bg-white shrink-0">
                     <div className="flex items-center gap-2 2xl:gap-4">
                         <MessageSquare className="w-5 h-5 2xl:w-7 2xl:h-7 text-stone-600" />
-                        <span className="font-medium text-stone-700 2xl:text-xl">AI 学习助手 (Demo)</span>
+                        <span className="font-medium text-stone-700 2xl:text-xl">{t("chat.header")}</span>
                     </div>
                 </div>
 
@@ -125,7 +129,7 @@ export function AIChat() {
                             value={input}
                             onChange={e => setInput(e.target.value)}
                             onKeyDown={handleKeyDown}
-                            placeholder="询问关于 Kubernetes 的问题..."
+                            placeholder={t("chat.placeholder")}
                             className="w-full pl-4 pr-12 py-3 2xl:pl-6 2xl:pr-16 2xl:py-5 rounded-xl 2xl:rounded-2xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent resize-none shadow-sm text-sm 2xl:text-xl"
                             rows={1}
                         />

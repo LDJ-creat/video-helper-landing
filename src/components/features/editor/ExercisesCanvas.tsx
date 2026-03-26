@@ -2,9 +2,14 @@
 
 import { useState } from "react";
 import { Loader2, CheckCircle2, XCircle, BrainCircuit, RefreshCw, History, ChevronRight, Calendar, BookOpen, PlusCircle } from "lucide-react";
-import demoData from "@/lib/demo/data.json";
+import demoDataZh from "@/lib/demo/data.json";
+import demoDataEn from "@/lib/demo/data-en.json";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 export function ExercisesCanvas() {
+    const { locale, t } = useLanguage();
+    const demoData = locale === "zh" ? demoDataZh : demoDataEn;
+
     // State
     const [quiz, setQuiz] = useState<any>(null);
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -85,7 +90,7 @@ export function ExercisesCanvas() {
                 <div className="p-4 border-b border-stone-200 flex items-center justify-between">
                     <h3 className="font-semibold text-stone-700 flex items-center gap-2">
                         <History size={18} />
-                        练习历史 (Demo)
+                        {t("exercises.history")}
                     </h3>
                 </div>
 
@@ -98,7 +103,7 @@ export function ExercisesCanvas() {
                         <div className="bg-stone-100 group-hover:bg-orange-100 p-1.5 rounded-md">
                             <BrainCircuit size={16} />
                         </div>
-                        <span>开始新练习</span>
+                        <span>{t("exercises.startNew")}</span>
                     </button>
 
                     {demoData.exercises.sessions.map((session: any) => (
@@ -111,7 +116,7 @@ export function ExercisesCanvas() {
                                     {new Date(session.updatedAtMs).toLocaleDateString()}
                                 </span>
                                 <span className="text-xs px-1.5 py-0.5 rounded bg-green-100 text-green-700">
-                                    {session.score}分
+                                    {session.score}{t("exercises.score")}
                                 </span>
                             </div>
                         </div>
@@ -133,10 +138,10 @@ export function ExercisesCanvas() {
                     <div className="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6">
                         <CheckCircle2 size={40} className="text-orange-600" />
                     </div>
-                    <h3 className="text-2xl font-bold text-stone-900 mb-2">练习完成!</h3>
-                    <div className="text-5xl font-black text-stone-900 mb-2">{score}<span className="text-2xl text-stone-400 font-normal">分</span></div>
+                    <h3 className="text-2xl font-bold text-stone-900 mb-2">{t("exercises.finished")}</h3>
+                    <div className="text-5xl font-black text-stone-900 mb-2">{score}<span className="text-2xl text-stone-400 font-normal">{t("exercises.score")}</span></div>
                     <p className="text-stone-500 mb-8">
-                        你答对了 <span className="text-stone-900 font-bold">{correctCount}</span> / {total} 道题目
+                        {t("exercises.correctCount", { correct: correctCount, total: total })}
                     </p>
 
                     <button
@@ -145,7 +150,7 @@ export function ExercisesCanvas() {
                         className="w-full py-3 bg-stone-900 text-white rounded-xl font-medium hover:bg-stone-800 transition-all flex items-center justify-center gap-2"
                     >
                         <RefreshCw size={18} />
-                        再次练习
+                        {t("exercises.tryAgain")}
                     </button>
                 </div>
             </div>
@@ -157,9 +162,9 @@ export function ExercisesCanvas() {
             <div className="w-16 h-16 2xl:w-24 2xl:h-24 bg-white rounded-2xl 2xl:rounded-3xl shadow-sm border border-stone-100 flex items-center justify-center mb-6 2xl:mb-8 text-orange-600">
                 <BrainCircuit className="w-8 h-8 2xl:w-12 2xl:h-12" />
             </div>
-            <h3 className="text-xl 2xl:text-3xl font-bold text-stone-900 mb-2 2xl:mb-4">练习画布</h3>
+            <h3 className="text-xl 2xl:text-3xl font-bold text-stone-900 mb-2 2xl:mb-4">{t("exercises.canvasTitle")}</h3>
             <p className="text-stone-500 max-w-sm 2xl:max-w-2xl 2xl:text-xl mb-8 2xl:mb-12 leading-relaxed">
-                基于视频内容生成的智能练习题，帮助你快速检测掌握程度。
+                {t("exercises.canvasDesc")}
             </p>
 
             <button
@@ -169,7 +174,7 @@ export function ExercisesCanvas() {
                 className="w-full max-w-xs py-3 2xl:py-5 bg-stone-900 text-white rounded-xl 2xl:rounded-2xl font-medium text-base 2xl:text-xl hover:bg-stone-800 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg shadow-stone-900/10"
             >
                 {isGenerating ? <Loader2 className="animate-spin w-4 h-4 2xl:w-6 2xl:h-6" /> : <RefreshCw className="w-4 h-4 2xl:w-6 2xl:h-6" />}
-                生成练习题
+                {t("exercises.generateBtn")}
             </button>
         </div>
     );
@@ -180,7 +185,7 @@ export function ExercisesCanvas() {
         mainContent = (
             <div className="flex flex-col items-center justify-center h-full bg-stone-50">
                 <Loader2 size={32} className="animate-spin text-orange-500 mb-4" />
-                <p className="text-stone-500 animate-pulse font-medium">AI 正在根据视频内容出题...</p>
+                <p className="text-stone-500 animate-pulse font-medium">{t("exercises.generating")}</p>
             </div>
         );
     } else if (quizFinished) {
@@ -198,7 +203,7 @@ export function ExercisesCanvas() {
                             className="text-stone-400 hover:text-orange-600 transition-colors flex items-center gap-1 2xl:gap-2 text-xs 2xl:text-lg font-medium"
                         >
                             <PlusCircle className="w-4 h-4 2xl:w-6 2xl:h-6" />
-                            <span>重新开始</span>
+                            <span>{t("exercises.restart")}</span>
                         </button>
                         <div className="w-px h-4 2xl:h-6 bg-stone-200" />
                         <span className="text-sm 2xl:text-lg font-bold text-stone-400 uppercase tracking-wider">
@@ -268,7 +273,7 @@ export function ExercisesCanvas() {
                             <div className="p-6 2xl:p-10 bg-blue-50/80 border border-blue-100 rounded-2xl 2xl:rounded-3xl text-blue-900 text-xs 2xl:text-lg leading-relaxed animate-in fade-in slide-in-from-bottom-2 duration-300 flex gap-4 2xl:gap-6">
                                 <BookOpen className="shrink-0 text-blue-600 w-6 h-6 2xl:w-10 2xl:h-10" />
                                 <div>
-                                    <span className="font-bold block mb-1 2xl:mb-2 text-blue-700">解析</span>
+                                    <span className="font-bold block mb-1 2xl:mb-2 text-blue-700">{t("exercises.explanation")}</span>
                                     {currentQ.explanation}
                                 </div>
                             </div>
@@ -284,7 +289,7 @@ export function ExercisesCanvas() {
                             disabled={!selectedOption}
                             className="px-8 py-3 2xl:px-12 2xl:py-5 bg-stone-900 text-white rounded-xl 2xl:rounded-2xl font-medium 2xl:text-xl hover:bg-stone-800 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-stone-900/10"
                         >
-                            提交答案
+                            {t("exercises.submit")}
                         </button>
                     ) : (
                         <button
@@ -292,7 +297,7 @@ export function ExercisesCanvas() {
                             onClick={handleNext}
                             className="px-8 py-3 2xl:px-12 2xl:py-5 bg-orange-600 text-white rounded-xl 2xl:rounded-2xl font-medium 2xl:text-xl hover:bg-orange-700 transition-all flex items-center gap-2 2xl:gap-3 shadow-lg shadow-orange-600/20"
                         >
-                            {isLastQuestion ? "完成" : "下一题"}
+                            {isLastQuestion ? t("exercises.done") : t("exercises.next")}
                             <ChevronRight className="w-4 h-4 2xl:w-6 2xl:h-6" />
                         </button>
                     )}

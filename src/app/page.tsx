@@ -3,17 +3,10 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ResultDashboard } from "@/components/demo/ResultDashboard";
-import { ArrowLeft, ArrowRight, Video, Sparkles, CheckCircle2, ChevronRight, Play, Network, BookOpen, Download } from "lucide-react";
-import demoData from "@/lib/demo/data.json";
-
-const STATUS_MESSAGES = [
-    { text: "Connecting to video source...", progress: 15 },
-    { text: "Analyzing audio and visual cues...", progress: 35 },
-    { text: "Extracting key concepts...", progress: 60 },
-    { text: "Generating hierarchical mindmap...", progress: 85 },
-    { text: "Finalizing interactive notes...", progress: 95 },
-    { text: "Ready!", progress: 100 },
-];
+import { ArrowLeft, ArrowRight, Video, Sparkles, CheckCircle2, ChevronRight, Play, Network, BookOpen, Download, GraduationCap, Languages } from "lucide-react";
+import demoDataZh from "@/lib/demo/data.json";
+import demoDataEn from "@/lib/demo/data-en.json";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 function GithubIcon({ className }: { className?: string }) {
     return (
@@ -29,10 +22,22 @@ function GithubIcon({ className }: { className?: string }) {
 }
 
 export default function LandingPage() {
+    const { locale, setLocale, t } = useLanguage();
+    const demoData = locale === "zh" ? demoDataZh : demoDataEn;
+
     const [step, setStep] = useState<"hero" | "analyzing" | "demo">("hero");
     const [progress, setProgress] = useState(0);
     const [statusIdx, setStatusIdx] = useState(0);
     const [hasSeenAnalysis, setHasSeenAnalysis] = useState(false);
+
+    const STATUS_MESSAGES = [
+        { text: t("analyzing.s1"), progress: 15 },
+        { text: t("analyzing.s2"), progress: 35 },
+        { text: t("analyzing.s3"), progress: 60 },
+        { text: t("analyzing.s4"), progress: 85 },
+        { text: t("analyzing.s5"), progress: 95 },
+        { text: t("analyzing.s6"), progress: 100 },
+    ];
 
     const resetToHome = () => {
         setStep("hero");
@@ -66,7 +71,7 @@ export default function LandingPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#FDFBF7] text-stone-900 selection:bg-orange-100 selection:text-orange-900">
+        <div className="min-h-screen bg-[#FDFBF7] text-stone-900 selection:bg-orange-100 selection:text-orange-900 no-scrollbar">
             {/* Header / Navbar */}
             <header className="fixed top-0 left-0 right-0 z-50 bg-[#FDFBF7]/80 backdrop-blur-md border-b border-stone-100">
                 <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -79,24 +84,43 @@ export default function LandingPage() {
                         </div>
                         <span className="text-xl font-bold tracking-tight">Video-Helper</span>
                     </div>
-                    <div className="hidden md:flex items-center gap-8">
-                        <a
-                            href="https://github.com/LDJ-creat/video-helper"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-sm font-semibold text-stone-500 hover:text-stone-900 transition-colors flex items-center gap-1.5"
-                        >
-                            <GithubIcon className="w-4 h-4" />
-                            GitHub
-                        </a>
-                        <a
-                            href="https://github.com/LDJ-creat/video-helper/releases"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-5 py-2 bg-stone-900 text-white text-sm font-bold rounded-full hover:bg-stone-800 transition-all shadow-md shadow-stone-200"
-                        >
-                            Download
-                        </a>
+                    
+                    <div className="flex items-center gap-4 md:gap-8">
+                        {/* Language Switcher */}
+                        <div className="flex items-center bg-stone-100 rounded-full p-1 border border-stone-200 shadow-inner">
+                            <button
+                                onClick={() => setLocale("en")}
+                                className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${locale === "en" ? "bg-white text-orange-600 shadow-sm" : "text-stone-400 hover:text-stone-600"}`}
+                            >
+                                EN
+                            </button>
+                            <button
+                                onClick={() => setLocale("zh")}
+                                className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${locale === "zh" ? "bg-white text-orange-600 shadow-sm" : "text-stone-400 hover:text-stone-600"}`}
+                            >
+                                中
+                            </button>
+                        </div>
+
+                        <div className="hidden md:flex items-center gap-8 border-l border-stone-200 pl-8">
+                            <a
+                                href="https://github.com/LDJ-creat/video-helper"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-sm font-semibold text-stone-500 hover:text-stone-900 transition-colors flex items-center gap-1.5"
+                            >
+                                <GithubIcon className="w-4 h-4" />
+                                {t("nav.github")}
+                            </a>
+                            <a
+                                href="https://github.com/LDJ-creat/video-helper/releases"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-5 py-2 bg-stone-900 text-white text-sm font-bold rounded-full hover:bg-stone-800 transition-all shadow-md shadow-stone-200"
+                            >
+                                {t("nav.download")}
+                            </a>
+                        </div>
                     </div>
                 </nav>
             </header>
@@ -117,16 +141,16 @@ export default function LandingPage() {
                                 transition={{ delay: 0.2 }}
                                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-100 text-orange-700 text-sm font-bold mb-8"
                             >
-                                <Sparkles className="w-4 h-4" /> AI-Powered Video Intelligence
+                                <Sparkles className="w-4 h-4" /> {t("hero.badge")}
                             </motion.div>
 
                             <h1 className="text-6xl md:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-                                Turn Any Video into <br />
-                                <span className="text-orange-600">Actionable Knowledge</span>
+                                {t("hero.title1")} <br />
+                                <span className="text-orange-600">{t("hero.title2")}</span>
                             </h1>
 
                             <p className="max-w-2xl mx-auto text-xl text-stone-500 mb-12 leading-relaxed">
-                                Automatically extract mindmaps, detailed notes, and key insights from YouTube videos or meetings in seconds.
+                                {t("hero.description")}
                             </p>
 
                             {/* Simulated Input Area */}
@@ -145,13 +169,13 @@ export default function LandingPage() {
                                     onClick={startAnalysis}
                                     className="px-8 py-4 bg-orange-600 text-white font-bold rounded-xl hover:bg-orange-700 transition-all shadow-lg shadow-orange-200 flex items-center justify-center gap-2 group"
                                 >
-                                    Start Analysis
+                                    {t("hero.startBtn")}
                                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                 </button>
                             </div>
 
                             <div className="mt-8 flex items-center justify-center gap-6 text-sm font-semibold text-stone-400">
-                                <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-orange-500" /> Try An Interative Demo</span>
+                                <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-orange-500" /> {t("hero.demoCheck")}</span>
                             </div>
                         </motion.section>
                     )}
@@ -213,18 +237,18 @@ export default function LandingPage() {
                                     <button
                                         onClick={resetToHome}
                                         className="p-2 hover:bg-stone-100 rounded-full transition-colors text-stone-400 hover:text-stone-900"
-                                        title="Back to Home"
+                                        title={t("demo.backBtn")}
                                     >
                                         <ArrowLeft className="w-6 h-6" />
                                     </button>
                                     <div>
-                                        <h2 className="text-2xl font-bold">Interactive Demo: Kubernetes Core Principles</h2>
-                                        <p className="text-stone-500 text-sm">Explore how Video-Helper transforms this video into visual and structured knowledge.</p>
+                                        <h2 className="text-2xl font-bold">{t("demo.title")}</h2>
+                                        <p className="text-stone-500 text-sm">{t("demo.subtitle")}</p>
                                     </div>
                                 </div>
-                                <button className="flex items-center gap-2 px-4 py-2 border border-stone-200 rounded-lg text-sm font-semibold hover:bg-stone-50 transition-colors">
-                                    <Download className="w-4 h-4" /> 下载应用体验完整功能
-                                </button>
+                                <a href="https://github.com/LDJ-creat/video-helper/releases" className="flex items-center gap-2 px-4 py-2 border border-stone-200 rounded-lg text-sm font-semibold hover:bg-stone-50 transition-colors">
+                                    <Download className="w-4 h-4" /> {t("demo.downloadApp")}
+                                </a>
                             </div>
 
                             <div className="bg-white rounded-3xl shadow-2xl shadow-orange-100 border border-stone-200 overflow-hidden p-4 min-h-[700px]">
@@ -250,22 +274,22 @@ export default function LandingPage() {
                                 <div className="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center mb-6 border border-orange-100">
                                     <Network className="w-6 h-6 text-orange-600" />
                                 </div>
-                                <h3 className="text-xl font-bold mb-3">Visual Mindmaps</h3>
-                                <p className="text-stone-500 leading-relaxed">Instantly visualize the structure of complex topics. Navigate between concepts with a single click.</p>
+                                <h3 className="text-xl font-bold mb-3">{t("features.mindmaps.title")}</h3>
+                                <p className="text-stone-500 leading-relaxed">{t("features.mindmaps.desc")}</p>
                             </div>
                             <div>
                                 <div className="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center mb-6 border border-orange-100">
                                     <BookOpen className="w-6 h-6 text-orange-600" />
                                 </div>
-                                <h3 className="text-xl font-bold mb-3">Structured Notes</h3>
-                                <p className="text-stone-500 leading-relaxed">Get detailed, timestamped notes with integrated screenshots. Perfect for revision and deep dives.</p>
+                                <h3 className="text-xl font-bold mb-3">{t("features.notes.title")}</h3>
+                                <p className="text-stone-500 leading-relaxed">{t("features.notes.desc")}</p>
                             </div>
                             <div>
                                 <div className="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center mb-6 border border-orange-100">
-                                    <Sparkles className="w-6 h-6 text-orange-600" />
+                                    <GraduationCap className="w-6 h-6 text-orange-600" />
                                 </div>
-                                <h3 className="text-xl font-bold mb-3">AI Summarization</h3>
-                                <p className="text-stone-500 leading-relaxed">Cut through the noise. Our AI identifies core highlights and actionable insights from any media.</p>
+                                <h3 className="text-xl font-bold mb-3">{t("features.interaction.title")}</h3>
+                                <p className="text-stone-500 leading-relaxed">{t("features.interaction.desc")}</p>
                             </div>
                         </div>
                     </motion.section>
@@ -278,7 +302,7 @@ export default function LandingPage() {
                         <Video className="w-5 h-5" />
                         <span className="text-lg font-bold tracking-tight">Video-Helper</span>
                     </div>
-                    <p className="text-stone-400 text-sm italic">Designed for visual learners and deep thinkers.</p>
+                    <p className="text-stone-400 text-sm italic">{t("footer.tagline")}</p>
                     <div className="flex gap-8 text-sm font-semibold text-stone-400">
                         <a
                             href="https://github.com/LDJ-creat/video-helper"
@@ -286,7 +310,7 @@ export default function LandingPage() {
                             rel="noopener noreferrer"
                             className="hover:text-stone-900 transition-colors"
                         >
-                            GitHub
+                            {t("nav.github")}
                         </a>
                     </div>
                 </div>

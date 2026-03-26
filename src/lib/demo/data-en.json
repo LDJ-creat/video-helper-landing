@@ -1,0 +1,658 @@
+{
+  "mindmap": {
+    "nodes": [
+      {
+        "id": "root",
+        "type": "root",
+        "label": "Kubernetes Core Principles",
+        "level": 0,
+        "data": {},
+        "position": {
+          "x": 0,
+          "y": 825
+        }
+      },
+      {
+        "id": "topic-0",
+        "type": "topic",
+        "label": "Background & Core Value",
+        "level": 1,
+        "data": {
+          "targetBlockId": "b0"
+        },
+        "position": {
+          "x": 300,
+          "y": 75
+        }
+      },
+      {
+        "id": "topic-1",
+        "type": "topic",
+        "label": "Cluster Architecture",
+        "level": 1,
+        "data": {
+          "targetBlockId": "b1"
+        },
+        "position": {
+          "x": 300,
+          "y": 375
+        }
+      },
+      {
+        "id": "topic-2",
+        "type": "topic",
+        "label": "Worker Nodes & Pods",
+        "level": 1,
+        "data": {
+          "targetBlockId": "b2"
+        },
+        "position": {
+          "x": 300,
+          "y": 675
+        }
+      },
+      {
+        "id": "topic-3",
+        "type": "topic",
+        "label": "Service Exposure & Networking",
+        "level": 1,
+        "data": {
+          "targetBlockId": "b3"
+        },
+        "position": {
+          "x": 300,
+          "y": 975
+        }
+      },
+      {
+        "id": "topic-4",
+        "type": "topic",
+        "label": "Full Workflow",
+        "level": 1,
+        "data": {
+          "targetBlockId": "b4"
+        },
+        "position": {
+          "x": 300,
+          "y": 1350
+        }
+      },
+      {
+        "id": "topic-5",
+        "type": "topic",
+        "label": "Engineering Value",
+        "level": 1,
+        "data": {
+          "targetBlockId": "b5"
+        },
+        "position": {
+          "x": 300,
+          "y": 1725
+        }
+      },
+      {
+        "id": "detail-0-0",
+        "type": "detail",
+        "label": "Manual Ops Pain: Multi-server + High Frequency Updates → Low Efficiency",
+        "level": 2,
+        "data": {
+          "targetBlockId": "b0",
+          "targetHighlightId": "h0-0"
+        },
+        "position": {
+          "x": 600,
+          "y": 0
+        }
+      },
+      {
+        "id": "detail-0-1",
+        "type": "detail",
+        "label": "K8S Core: Declarative Config + Auto-scaling",
+        "level": 2,
+        "data": {
+          "targetBlockId": "b0",
+          "targetHighlightId": "h0-1"
+        },
+        "position": {
+          "x": 600,
+          "y": 150
+        }
+      },
+      {
+        "id": "detail-1-0",
+        "type": "detail",
+        "label": "Control Plane vs Worker Nodes: Separation of Decision & Execution",
+        "level": 2,
+        "data": {
+          "targetBlockId": "b1",
+          "targetHighlightId": "h1-0"
+        },
+        "position": {
+          "x": 600,
+          "y": 300
+        }
+      },
+      {
+        "id": "detail-1-1",
+        "type": "detail",
+        "label": "Control Plane Components: API Server, Controller Manager, Scheduler, etcd",
+        "level": 2,
+        "data": {
+          "targetBlockId": "b1",
+          "targetHighlightId": "h1-1"
+        },
+        "position": {
+          "x": 600,
+          "y": 450
+        }
+      },
+      {
+        "id": "detail-2-0",
+        "type": "detail",
+        "label": "Node Components: Kubelet + Container Runtime (e.g., Docker)",
+        "level": 2,
+        "data": {
+          "targetBlockId": "b2",
+          "targetHighlightId": "h2-0"
+        },
+        "position": {
+          "x": 600,
+          "y": 600
+        }
+      },
+      {
+        "id": "detail-2-1",
+        "type": "detail",
+        "label": "Pod is Min Unit: Encapsulates containers, shared network & storage",
+        "level": 2,
+        "data": {
+          "targetBlockId": "b2",
+          "targetHighlightId": "h2-1"
+        },
+        "position": {
+          "x": 600,
+          "y": 750
+        }
+      },
+      {
+        "id": "detail-3-0",
+        "type": "detail",
+        "label": "Service provides stable entry, discovery & load balancing",
+        "level": 2,
+        "data": {
+          "targetBlockId": "b3",
+          "targetHighlightId": "h3-0"
+        },
+        "position": {
+          "x": 600,
+          "y": 900
+        }
+      },
+      {
+        "id": "detail-3-1",
+        "type": "detail",
+        "label": "kube-proxy ensures cluster networking",
+        "level": 2,
+        "data": {
+          "targetBlockId": "b3",
+          "targetHighlightId": "h3-1"
+        },
+        "position": {
+          "x": 600,
+          "y": 1050
+        }
+      },
+      {
+        "id": "detail-4-0",
+        "type": "detail",
+        "label": "kubectl is standard CLI, declarative via YAML",
+        "level": 2,
+        "data": {
+          "targetBlockId": "b4",
+          "targetHighlightId": "h4-0"
+        },
+        "position": {
+          "x": 600,
+          "y": 1200
+        }
+      },
+      {
+        "id": "detail-4-1",
+        "type": "detail",
+        "label": "Workflow: YAML → API Server → etcd → Scheduler → Kubelet → Container",
+        "level": 2,
+        "data": {
+          "targetBlockId": "b4",
+          "targetHighlightId": "h4-1"
+        },
+        "position": {
+          "x": 600,
+          "y": 1350
+        }
+      },
+      {
+        "id": "detail-4-2",
+        "type": "detail",
+        "label": "Requests routed to Pod via Service, decoupling from infrastructure",
+        "level": 2,
+        "data": {
+          "targetBlockId": "b4",
+          "targetHighlightId": "h4-2"
+        },
+        "position": {
+          "x": 600,
+          "y": 1500
+        }
+      },
+      {
+        "id": "detail-5-0",
+        "type": "detail",
+        "label": "Boost Efficiency: YAML replaces manual commands for scale",
+        "level": 2,
+        "data": {
+          "targetBlockId": "b5",
+          "targetHighlightId": "h5-0"
+        },
+        "position": {
+          "x": 600,
+          "y": 1650
+        }
+      },
+      {
+        "id": "detail-5-1",
+        "type": "detail",
+        "label": "K8S Summary: Architecture, objects, and typical workflows",
+        "level": 2,
+        "data": {
+          "targetBlockId": "b5",
+          "targetHighlightId": "h5-1"
+        },
+        "position": {
+          "x": 600,
+          "y": 1800
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "source": "root",
+        "target": "topic-0",
+        "label": null
+      },
+      {
+        "id": "e1",
+        "source": "root",
+        "target": "topic-1",
+        "label": null
+      },
+      {
+        "id": "e2",
+        "source": "root",
+        "target": "topic-2",
+        "label": null
+      },
+      {
+        "id": "e3",
+        "source": "root",
+        "target": "topic-3",
+        "label": null
+      },
+      {
+        "id": "e4",
+        "source": "root",
+        "target": "topic-4",
+        "label": null
+      },
+      {
+        "id": "e5",
+        "source": "root",
+        "target": "topic-5",
+        "label": null
+      },
+      {
+        "id": "e6",
+        "source": "topic-0",
+        "target": "detail-0-0",
+        "label": null
+      },
+      {
+        "id": "e7",
+        "source": "topic-0",
+        "target": "detail-0-1",
+        "label": null
+      },
+      {
+        "id": "e8",
+        "source": "topic-1",
+        "target": "detail-1-0",
+        "label": null
+      },
+      {
+        "id": "e9",
+        "source": "topic-1",
+        "target": "detail-1-1",
+        "label": null
+      },
+      {
+        "id": "e10",
+        "source": "topic-2",
+        "target": "detail-2-0",
+        "label": null
+      },
+      {
+        "id": "e11",
+        "source": "topic-2",
+        "target": "detail-2-1",
+        "label": null
+      },
+      {
+        "id": "e12",
+        "source": "topic-3",
+        "target": "detail-3-0",
+        "label": null
+      },
+      {
+        "id": "e13",
+        "source": "topic-3",
+        "target": "detail-3-1",
+        "label": null
+      },
+      {
+        "id": "e14",
+        "source": "topic-4",
+        "target": "detail-4-0",
+        "label": null
+      },
+      {
+        "id": "e15",
+        "source": "topic-4",
+        "target": "detail-4-1",
+        "label": null
+      },
+      {
+        "id": "e16",
+        "source": "topic-4",
+        "target": "detail-4-2",
+        "label": null
+      },
+      {
+        "id": "e17",
+        "source": "topic-5",
+        "target": "detail-5-0",
+        "label": null
+      },
+      {
+        "id": "e18",
+        "source": "topic-5",
+        "target": "detail-5-1",
+        "label": null
+      }
+    ]
+  },
+  "content_blocks": [
+    {
+      "blockId": "b0",
+      "idx": 0,
+      "title": "Background & Core Value of K8S",
+      "startMs": 3600,
+      "endMs": 62280,
+      "highlights": [
+        {
+          "highlightId": "h0-0",
+          "idx": 0,
+          "text": "Traditional Ops Pain: Apps on multi-servers, demand growth leads to manual, time-consuming updates, taking away development time.",
+          "startMs": 3600,
+          "endMs": 33360,
+          "keyframes": []
+        },
+        {
+          "highlightId": "h0-1",
+          "idx": 1,
+          "text": "Kubernetes as Automation: Achieves auto-scaling and unified management via declarative configuration.",
+          "startMs": 38960,
+          "endMs": 62280,
+          "keyframes": []
+        }
+      ]
+    },
+    {
+      "blockId": "b1",
+      "idx": 1,
+      "title": "K8S Architecture: Control Plane & Worker Nodes",
+      "startMs": 72240,
+      "endMs": 143440,
+      "highlights": [
+        {
+          "highlightId": "h1-0",
+          "idx": 0,
+          "text": "Cluster Division: Control Plane (scheduling/decision) and Worker Nodes (running service instances).",
+          "startMs": 72240,
+          "endMs": 91360,
+          "keyframes": []
+        },
+        {
+          "highlightId": "h1-1",
+          "idx": 1,
+          "text": "Control Plane: API Server (REST), Controller Manager (logic), Scheduler (Pod placement), etcd (state storage).",
+          "startMs": 97720,
+          "endMs": 143440,
+          "keyframes": [
+            {
+              "timeMs": 110720,
+              "assetId": "521a93ed-1755-4702-b6d9-6029e641c4f0",
+              "contentUrl": "/demo/kf_521a93ed.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blockId": "b2",
+      "idx": 2,
+      "title": "Worker Node & Pod Concepts",
+      "startMs": 149400,
+      "endMs": 205800,
+      "highlights": [
+        {
+          "highlightId": "h2-0",
+          "idx": 0,
+          "text": "Node: Physical/VM running services. Components: Kubelet (CP comms) and Container Runtime (e.g., Docker).",
+          "startMs": 149400,
+          "endMs": 181760,
+          "keyframes": []
+        },
+        {
+          "highlightId": "h2-1",
+          "idx": 1,
+          "text": "Pod: Smallest manageable unit, encapsulating containers with shared networking and storage.",
+          "startMs": 203000,
+          "endMs": 205800,
+          "keyframes": []
+        }
+      ]
+    },
+    {
+      "blockId": "b3",
+      "idx": 3,
+      "title": "Service Exposure & Networking",
+      "startMs": 221680,
+      "endMs": 252160,
+      "highlights": [
+        {
+          "highlightId": "h3-0",
+          "idx": 0,
+          "text": "HA Architecture: Cluster of nodes. Service provides stable network entry and HTTP exposure.",
+          "startMs": 221680,
+          "endMs": 244480,
+          "keyframes": []
+        },
+        {
+          "highlightId": "h3-1",
+          "idx": 1,
+          "text": "Proxy Logic: kube-proxy enables load balancing and service discovery, hiding Pod churn.",
+          "startMs": 248360,
+          "endMs": 252160,
+          "keyframes": []
+        }
+      ]
+    },
+    {
+      "blockId": "b4",
+      "idx": 4,
+      "title": "K8S Workflow: From Config to Run",
+      "startMs": 257120,
+      "endMs": 338920,
+      "highlights": [
+        {
+          "highlightId": "h4-0",
+          "idx": 0,
+          "text": "kubectl: CLI tool for API Server requests, supporting declarative YAML deployments.",
+          "startMs": 257120,
+          "endMs": 263440,
+          "keyframes": []
+        },
+        {
+          "highlightId": "h4-1",
+          "idx": 1,
+          "text": "Flow: YAML → kubectl apply → API Server → etcd → Scheduler → Kubelet → Image Pull & Start.",
+          "startMs": 268560,
+          "endMs": 301200,
+          "keyframes": [
+            {
+              "timeMs": 288760,
+              "assetId": "232b3b7d-9833-416c-8051-caad9f1b12b9",
+              "contentUrl": "/demo/kf_232b3b7d.jpg"
+            }
+          ]
+        },
+        {
+          "highlightId": "h4-2",
+          "idx": 2,
+          "text": "Routing: Requests enter via Service to correct Pods. Abstracting away node details.",
+          "startMs": 315560,
+          "endMs": 338920,
+          "keyframes": []
+        }
+      ]
+    },
+    {
+      "blockId": "b5",
+      "idx": 5,
+      "title": "Value & Summary",
+      "startMs": 345480,
+      "endMs": 370320,
+      "highlights": [
+        {
+          "highlightId": "h5-0",
+          "idx": 0,
+          "text": "Efficiency: Engineers use YAML for deployment, scaling, rolling updates, replacing repetitive manual tasks.",
+          "startMs": 345480,
+          "endMs": 355760,
+          "keyframes": []
+        },
+        {
+          "highlightId": "h5-1",
+          "idx": 1,
+          "text": "Summary: Covers architecture (CP/Nodes), abstractions (Pod/Service), and workflow values.",
+          "startMs": 345480,
+          "endMs": 345481,
+          "keyframes": []
+        }
+      ]
+    }
+  ],
+  "asset_refs": [
+    {
+      "assetId": "4a69328e-34de-45f3-a0b2-24bad6083fda",
+      "kind": "video"
+    },
+    {
+      "assetId": "521a93ed-1755-4702-b6d9-6029e641c4f0",
+      "kind": "screenshot"
+    },
+    {
+      "assetId": "232b3b7d-9833-416c-8051-caad9f1b12b9",
+      "kind": "screenshot"
+    }
+  ],
+  "chat": {
+    "initialMessages": [
+      {
+        "id": "m1",
+        "role": "assistant",
+        "content": "Hello! I'm your AI learning assistant. Do you have any questions about this Kubernetes video?"
+      }
+    ],
+    "mockResponses": [
+      {
+        "keywords": [
+          "what is pod",
+          "pod"
+        ],
+        "response": "In Kubernetes, a **Pod** is the smallest deployable unit. It can contain one or more containers sharing network and storage resources. Think of it as a logical host for containers."
+      },
+      {
+        "keywords": [
+          "components",
+          "architecture"
+        ],
+        "response": "K8S architecture has two main parts:\n1. **Control Plane**: Manages the cluster (API Server, Scheduler, Controller Manager, etcd).\n2. **Worker Node**: Runs containers (Kubelet, kube-proxy, Container Runtime)."
+      },
+      {
+        "keywords": [
+          "etcd"
+        ],
+        "response": "**etcd** is the cluster's \"memory\". It's a distributed key-value store used to persist all cluster configuration and state."
+      }
+    ],
+    "defaultResponse": "[Default Response] That's a great question! Understanding how components interact is key in Kubernetes. Check out the 'workflow' section in the video for more details."
+  },
+  "exercises": {
+    "sessions": [
+      {
+        "id": "demo-session-1",
+        "updatedAtMs": 1711248000000,
+        "score": 100
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the smallest deployable unit in Kubernetes?",
+        "options": [
+          "Container",
+          "Pod",
+          "Node",
+          "Service"
+        ],
+        "correctAnswer": "Pod",
+        "explanation": "A Pod is the smallest unit that can be scheduled. It can contain one or more containers sharing the same network namespace.",
+        "questionHash": "q1"
+      },
+      {
+        "question": "Which component is responsible for scheduling Pods to nodes?",
+        "options": [
+          "API Server",
+          "Controller Manager",
+          "Scheduler",
+          "etcd"
+        ],
+        "correctAnswer": "Scheduler",
+        "explanation": "The Scheduler watches for newly created Pods that have no Node assigned and selects a Best-Fit Node for them.",
+        "questionHash": "q2"
+      },
+      {
+        "question": "What role does etcd play in a cluster?",
+        "options": [
+          "Container runtime",
+          "Network proxy",
+          "Persistent key-value store",
+          "CLI tool"
+        ],
+        "correctAnswer": "Persistent key-value store",
+        "explanation": "etcd is used as the backing store for all cluster data.",
+        "questionHash": "q3"
+      }
+    ]
+  }
+}
