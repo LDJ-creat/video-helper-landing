@@ -24,7 +24,7 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
     const [activeTab, setActiveTab] = useState<"mindmap" | "chat" | "exercises">("mindmap");
     const [isFloatingVisible, setIsFloatingVisible] = useState(false);
     const [isDismissed, setIsDismissed] = useState(false);
-    
+
     const videoPlayerRef = useRef<VideoPlayerRef>(null);
     const floatingPlayerRef = useRef<FloatingPlayerRef>(null);
     const noteEditorRef = useRef<NoteEditorRef>(null);
@@ -87,12 +87,35 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
         }))
     }));
 
-    const handleMindmapNavigation = (targetBlockId: string, targetHighlightId?: string) => {
-        if (targetHighlightId) {
-            noteEditorRef.current?.scrollToHighlight(targetHighlightId);
-        } else {
-            noteEditorRef.current?.scrollToBlock(targetBlockId);
+    const scrollNoteEditor = (blockId: string, highlightId?: string, retry = 1) => {
+        if (!noteEditorRef.current && retry > 0) {
+            log("NoteEditor ref not ready, retrying", { blockId, highlightId, retry });
+            setTimeout(() => scrollNoteEditor(blockId, highlightId, retry - 1), 150);
+            return;
         }
+
+        if (!noteEditorRef.current) {
+            log("NoteEditor ref missing after retry", { blockId, highlightId });
+            return;
+        }
+
+        log("[ResultDashboard] scrollNoteEditor", { blockId, highlightId });
+        if (highlightId) {
+            noteEditorRef.current.scrollToHighlight(highlightId);
+        } else {
+            noteEditorRef.current.scrollToBlock(blockId);
+        }
+    };
+
+    const handleMindmapNavigation = (targetBlockId: string, targetHighlightId?: string) => {
+        log("Mindmap navigation", { targetBlockId, targetHighlightId });
+
+        // 保证在移动端或窄屏时也能看见目标内容（如需要可解开）
+        // setActiveTab("mindmap");
+
+        if (!targetBlockId && !targetHighlightId) return;
+
+        scrollNoteEditor(targetBlockId, targetHighlightId);
     };
 
     const handleSeek = (timeMs: number) => {
@@ -122,7 +145,7 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 min-h-screen pb-20 font-sans animate-in fade-in slide-in-from-bottom-4 duration-1000">
             {/* Left Pane: Tabs (Mindmap | Chat | Exercises) */}
             <div className="lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)] bg-white rounded-xl border border-stone-200 overflow-hidden flex flex-col shadow-sm">
-                
+
                 {/* Tab Header */}
                 <div className="flex border-b border-stone-200 bg-stone-50/50">
                     <button
@@ -130,7 +153,7 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
                         className={`flex-1 py-4 text-sm font-medium flex items-center justify-center gap-2 border-b-2 transition-colors ${activeTab === "mindmap"
                             ? "border-orange-500 text-orange-700 bg-white"
                             : "border-transparent text-stone-600 hover:text-stone-900 hover:bg-stone-100"
-                        }`}
+                            }`}
                     >
                         <BrainCircuit className="w-4 h-4" /> {t("dashboard.mindmap")}
                     </button>
@@ -139,7 +162,7 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
                         className={`flex-1 py-4 text-sm font-medium flex items-center justify-center gap-2 border-b-2 transition-colors ${activeTab === "chat"
                             ? "border-orange-500 text-orange-700 bg-white"
                             : "border-transparent text-stone-600 hover:text-stone-900 hover:bg-stone-100"
-                        }`}
+                            }`}
                     >
                         <MessageSquare className="w-4 h-4" /> {t("dashboard.chat")}
                     </button>
@@ -148,7 +171,7 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
                         className={`flex-1 py-4 text-sm font-medium flex items-center justify-center gap-2 border-b-2 transition-colors ${activeTab === "exercises"
                             ? "border-orange-500 text-orange-700 bg-white"
                             : "border-transparent text-stone-600 hover:text-stone-900 hover:bg-stone-100"
-                        }`}
+                            }`}
                     >
                         <Layout className="w-4 h-4" /> {t("dashboard.exercises")}
                     </button>

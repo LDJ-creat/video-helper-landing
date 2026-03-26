@@ -108,11 +108,7 @@ function StickyNoteNode({ data, id, selected }: NodeProps) {
     );
 }
 
-const nodeTypes: NodeTypes = {
-    stickyNote: StickyNoteNode,
-};
 
-const edgeTypes = {};
 
 function getLayoutedElements(nodes: Node[], edges: Edge[]): Node[] {
     const dagreGraph = new dagre.graphlib.Graph();
@@ -160,7 +156,11 @@ export function MindmapEditor({
     const hasPendingChangesRef = useRef(false);
     const saveHandlerRef = useRef<(() => Promise<void>) | undefined>(undefined);
 
+    const nodeTypes = useMemo(() => ({
+        stickyNote: StickyNoteNode,
+    }), []);
 
+    const edgeTypes = useMemo(() => ({}), []);
 
     const [contextMenu, setContextMenu] = useState<{
         nodeId: string;
@@ -383,15 +383,27 @@ export function MindmapEditor({
     }, []);
 
     const onNodeClick: NodeMouseHandler = useCallback((event, node) => {
+        const targetBlockId = node.data?.targetBlockId;
+        const targetHighlightId = node.data?.targetHighlightId;
+
+        console.log("[MindmapEditor] onNodeClick", { nodeId: node.id, targetBlockId, targetHighlightId });
+
         if (clickTimeoutRef.current) {
             clearTimeout(clickTimeoutRef.current);
         }
+
         clickTimeoutRef.current = setTimeout(() => {
             setSelectedNodeId(node.id);
-            if (node.data?.targetBlockId && onNodeNavigation) {
-                onNodeNavigation(node.data.targetBlockId, node.data.targetHighlightId || undefined);
+
+            if (onNodeNavigation) {
+                if (targetBlockId || targetHighlightId) {
+                    console.log("[MindmapEditor] calling onNodeNavigation", { targetBlockId, targetHighlightId });
+                    onNodeNavigation(targetBlockId || '', targetHighlightId || undefined);
+                } else {
+                    console.log("[MindmapEditor] onNodeNavigation skipped (no target IDs)");
+                }
             }
-        }, 250);
+        }, 150);
     }, [onNodeNavigation]);
 
     const onNodeDoubleClick: NodeMouseHandler = useCallback(() => {

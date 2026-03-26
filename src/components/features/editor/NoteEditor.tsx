@@ -266,6 +266,39 @@ export const NoteEditor = forwardRef<NoteEditorRef, NoteEditorProps>(({
         });
     }, [onBlockNavigation]);
 
+    const findScrollableContainer = useCallback((start: HTMLElement | null): HTMLElement | null => {
+        if (typeof window === 'undefined') return null;
+        if (!start) return (document.scrollingElement as HTMLElement | null) ?? null;
+
+        const overflowScrollRegex = /(auto|scroll|overlay)/;
+        let current: HTMLElement | null = start;
+
+        while (current) {
+            const style = window.getComputedStyle(current);
+            const overflowY = style.overflowY;
+            const canScroll = current.scrollHeight > current.clientHeight + 1;
+            if (overflowScrollRegex.test(overflowY) && canScroll) return current;
+            current = current.parentElement;
+        }
+
+        return (document.scrollingElement as HTMLElement | null) ?? null;
+    }, []);
+
+    const animateWindowScrollTop = useCallback((targetTop: number, durationMs = 420) => {
+        if (typeof window === 'undefined') return;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const maxTop = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const clampedTarget = Math.max(0, Math.min(targetTop, maxTop));
+        const currentTop = window.scrollY || document.documentElement.scrollTop || 0;
+
+        if (reducedMotion || durationMs <= 0 || Math.abs(clampedTarget - currentTop) < 2) {
+            window.scrollTo(0, clampedTarget);
+            return;
+        }
+
+        window.scrollTo({ top: clampedTarget, behavior: 'smooth' });
+    }, []);
+
     const animateScrollTop = useCallback((container: HTMLElement, targetTop: number, durationMs = 420) => {
         const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const maxTop = container.scrollHeight - container.clientHeight;
@@ -309,26 +342,52 @@ export const NoteEditor = forwardRef<NoteEditorRef, NoteEditorProps>(({
 
     useImperativeHandle(ref, () => ({
         scrollToBlock: (blockId: string) => {
+            console.log("[NoteEditor] scrollToBlock", blockId);
             const element = document.querySelector(`[data-block-id="${blockId}"]`) as HTMLElement;
-            if (element) {
-                const container = element.closest('.overflow-y-auto') as HTMLElement || document.scrollingElement;
-                if (container) {
-                    const topPos = element.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
-                    const finalTop = topPos - 24;
-                    animateScrollTop(container, finalTop);
-                }
+            if (!element) {
+                console.warn("[NoteEditor] block not found", blockId);
+                return;
             }
+            const container = findScrollableContainer(element);
+            if (!container) {
+                console.warn("[NoteEditor] scroll container not found for block", blockId);
+                return;
+            }
+
+            // If the document itself is the scroll container, use window scrolling (more reliable across browsers).
+            if (container === document.scrollingElement) {
+                const targetTop = element.getBoundingClientRect().top + (window.scrollY || 0) - 24;
+                animateWindowScrollTop(targetTop);
+                return;
+            }
+
+            const topPos = element.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
+            animateScrollTop(container, topPos - 24);
         },
         scrollToHighlight: (highlightId: string) => {
+            console.log("[NoteEditor] scrollToHighlight", highlightId);
             const element = document.querySelector(`[data-highlight-id="${highlightId}"]`) as HTMLElement;
-            if (element) {
-                const container = element.closest('.overflow-y-auto') as HTMLElement || document.scrollingElement;
-                if (container) {
-                    const topPos = element.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
-                    const finalTop = topPos - (container.clientHeight / 2) + (element.clientHeight / 2);
-                    animateScrollTop(container, finalTop);
-                }
+            if (!element) {
+                console.warn("[NoteEditor] highlight not found", highlightId);
+                return;
             }
+            const container = findScrollableContainer(element);
+            if (!container) {
+                console.warn("[NoteEditor] scroll container not found for highlight", highlightId);
+                return;
+            }
+
+            if (container === document.scrollingElement) {
+                const currentScrollY = window.scrollY || 0;
+                const viewportCenterOffset = (window.innerHeight / 2) - (element.clientHeight / 2);
+                const targetTop = element.getBoundingClientRect().top + currentScrollY - viewportCenterOffset;
+                animateWindowScrollTop(targetTop);
+                return;
+            }
+
+            const topPos = element.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
+            const finalTop = topPos - (container.clientHeight / 2) + (element.clientHeight / 2);
+            animateScrollTop(container, finalTop);
         },
     }));
 
