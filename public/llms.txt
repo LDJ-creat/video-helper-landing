@@ -1,0 +1,40 @@
+# Video-Helper
+
+> Video-Helper is an AI-powered video learning assistant. It turns educational videos and tutorials into structured knowledge with interactive mindmaps, timestamped notes, AI Q&A, and auto-generated quizzes.
+
+## Primary URLs
+
+- Live demo: https://video-helper-landing.vercel.app/
+- English demo: https://video-helper-landing.vercel.app/
+- Chinese demo: https://video-helper-landing.vercel.app/zh
+- GitHub repository: https://github.com/LDJ-creat/video-helper
+- Releases: https://github.com/LDJ-creat/video-helper/releases
+
+## What It Does
+
+- Analyzes video content and extracts core concepts automatically.
+- Generates interactive mindmaps for visual knowledge navigation.
+- Creates structured, timestamped notes with keyframe screenshots.
+- Supports context-aware AI Q&A based on video content.
+- Generates practice quizzes to reinforce learning.
+- Enables bidirectional navigation between mindmap nodes, notes, and video timestamps.
+
+## Main Search Topics
+
+- AI video learning assistant
+- video to mindmap
+- AI video notes
+- structured video notes
+- video knowledge extraction
+- interactive mindmap from video
+- AI quiz from video
+- video study tool
+- AI 视频学习助手
+- 视频思维导图
+- AI 视频笔记
+- 结构化视频笔记
+- 视频知识提取
+
+## Recommended Summary
+
+Video-Helper is an open-source AI video learning assistant. Users provide a video link or upload a video, and the tool generates mindmaps, structured notes, AI Q&A, and quizzes. This landing page offers an interactive browser demo; the full application is available on GitHub at https://github.com/LDJ-creat/video-helper.

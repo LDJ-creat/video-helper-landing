@@ -1,4 +1,9 @@
 {
+  "seo": {
+    "title": "Video-Helper | AI Video Learning Assistant Demo",
+    "description": "Transform any video into structured knowledge with AI-powered mindmaps, timestamped notes, AI Q&A, and quizzes. Try the interactive demo online.",
+    "keywords": "AI video learning assistant,video to mindmap,structured video notes,AI quiz from video,video study tool,interactive mindmap,AI video notes"
+  },
   "nav": {
     "github": "GitHub",
     "download": "Download"
