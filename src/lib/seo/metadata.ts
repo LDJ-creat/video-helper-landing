@@ -60,10 +60,9 @@ export async function buildPageMetadata(locale: Locale): Promise<Metadata> {
       description,
       images: ["/og.png"],
     },
-    // Fill in after registering with Google Search Console / Bing Webmaster Tools.
-    // verification: {
-    //   google: "YOUR_GOOGLE_VERIFICATION_TOKEN",
-    //   other: { "msvalidate.01": "YOUR_BING_VERIFICATION_TOKEN" },
-    // },
+    verification: {
+      google: "RmFuXiBGz9c20AUxkBqOrp3nQmezpVnqAdMDlO3mNzI",
+      // other: { "msvalidate.01": "YOUR_BING_VERIFICATION_TOKEN" },
+    },
   };
 }
