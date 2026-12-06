@@ -6,8 +6,8 @@ English version: [README.en.md](./README.en.md)
 
 ## Live Demo
 
-- **在线演示**：https://video-helper-landing.vercel.app/
-- **中文版**：https://video-helper-landing.vercel.app/zh
+- **在线演示**：https://ldj-creat.github.io/video-helper-landing/
+- **中文版**：https://ldj-creat.github.io/video-helper-landing/zh/
 - **完整开源项目**：https://github.com/LDJ-creat/video-helper
 - **下载客户端**：https://github.com/LDJ-creat/video-helper/releases
 
@@ -31,27 +31,22 @@ English version: [README.en.md](./README.en.md)
 ## Local Development
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 打开 [http://localhost:3000](http://localhost:3000) 查看页面。
 
-## Deploy on Vercel
+## Deploy on GitHub Pages
 
-本项目默认通过 Vercel 部署。推送至 Git 后 Vercel 会自动构建。
-
-环境要求：
-
-- Node.js 20+
-- Next.js 16 App Router
+推送至 `main` 后，GitHub Actions 自动构建并将 `out/` 发布到 GitHub Pages。首次启用时，在 **Settings → Pages → Source** 选择 **GitHub Actions**。
 
 ## SEO Files
 
 | 路径 | 说明 |
 |------|------|
 | `/robots.txt` | 爬虫规则与 sitemap 入口 |
-| `/sitemap.xml` | 站点 URL 列表（`/`、`/zh`） |
+| `/sitemap.xml` | 站点 URL 列表（`/`、`/zh/`） |
 | `/llms.txt` | 供 LLM 爬虫阅读的项目摘要 |
 | `/og.png` | 社交分享 Open Graph 图片 |
 

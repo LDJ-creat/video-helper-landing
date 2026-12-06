@@ -1,4 +1,4 @@
-export const SITE_URL = "https://video-helper-landing.vercel.app";
+export const SITE_URL = "https://ldj-creat.github.io/video-helper-landing";
 export const GITHUB_REPO = "https://github.com/LDJ-creat/video-helper";
 export const GITHUB_RELEASES = "https://github.com/LDJ-creat/video-helper/releases";
 

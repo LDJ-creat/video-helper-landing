@@ -8,7 +8,9 @@ export async function buildPageMetadata(locale: Locale): Promise<Metadata> {
 
   const title = t("title");
   const description = t("description");
-  const canonicalPath = locale === "en" ? "/" : `/${locale}`;
+  const canonicalPath = locale === "en" ? "/" : `/${locale}/`;
+
+  const canonical = `${SITE_URL}${canonicalPath}`;
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -28,11 +30,11 @@ export async function buildPageMetadata(locale: Locale): Promise<Metadata> {
       },
     },
     alternates: {
-      canonical: canonicalPath,
+      canonical,
       languages: {
-        "en-US": SITE_URL,
-        "zh-CN": `${SITE_URL}/zh`,
-        "x-default": SITE_URL,
+        "en-US": `${SITE_URL}/`,
+        "zh-CN": `${SITE_URL}/zh/`,
+        "x-default": `${SITE_URL}/`,
       },
       types: {
         "text/plain": `${SITE_URL}/llms.txt`,
@@ -41,13 +43,13 @@ export async function buildPageMetadata(locale: Locale): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: locale === "zh" ? "zh_CN" : "en_US",
-      url: `${SITE_URL}${canonicalPath === "/" ? "" : canonicalPath}`,
+      url: canonical,
       siteName: SITE_NAME,
       title,
       description,
       images: [
         {
-          url: "/og.png",
+          url: `${SITE_URL}/og.png`,
           width: 1200,
           height: 630,
           alt: title,
@@ -58,11 +60,7 @@ export async function buildPageMetadata(locale: Locale): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og.png"],
-    },
-    verification: {
-      google: "RmFuXiBGz9c20AUxkBqOrp3nQmezpVnqAdMDlO3mNzI",
-      // other: { "msvalidate.01": "YOUR_BING_VERIFICATION_TOKEN" },
+      images: [`${SITE_URL}/og.png`],
     },
   };
 }

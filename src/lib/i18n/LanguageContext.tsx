@@ -1,9 +1,9 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter, usePathname } from "@/i18n/navigation";
-
-type Locale = "en" | "zh";
+import { useRouter } from "next/navigation";
+import { getPathname, usePathname } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
 
 export function useLanguage() {
   const locale = useLocale() as Locale;
@@ -12,7 +12,7 @@ export function useLanguage() {
   const pathname = usePathname();
 
   const setLocale = (newLocale: Locale) => {
-    router.replace(pathname, { locale: newLocale });
+    router.replace(getPathname({ href: pathname, locale: newLocale }));
   };
 
   const t = (key: string, params?: Record<string, string | number>) => {

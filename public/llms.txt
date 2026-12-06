@@ -4,9 +4,9 @@
 
 ## Primary URLs
 
-- Live demo: https://video-helper-landing.vercel.app/
-- English demo: https://video-helper-landing.vercel.app/
-- Chinese demo: https://video-helper-landing.vercel.app/zh
+- Live demo: https://ldj-creat.github.io/video-helper-landing/
+- English demo: https://ldj-creat.github.io/video-helper-landing/
+- Chinese demo: https://ldj-creat.github.io/video-helper-landing/zh/
 - GitHub repository: https://github.com/LDJ-creat/video-helper
 - Releases: https://github.com/LDJ-creat/video-helper/releases
 

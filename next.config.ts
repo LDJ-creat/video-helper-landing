@@ -7,7 +7,9 @@ const rootDir = dirname(fileURLToPath(import.meta.url));
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
-  outputFileTracingRoot: rootDir,
+  output: "export",
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH,
+  trailingSlash: true,
   turbopack: {
     root: rootDir,
   },

@@ -75,6 +75,8 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
         return () => observer.disconnect();
     }, [isDismissed, log]);
 
+    const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
     // Data Mapping
     const processedContentBlocks = data.content_blocks.map(block => ({
         ...block,
@@ -82,7 +84,7 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
             ...h,
             keyframes: (h.keyframes || []).map(kf => ({
                 ...kf,
-                contentUrl: `/demo/kf_${kf.assetId.substring(0, 8)}.jpg` // Match our renamed files
+                contentUrl: `${basePath}/demo/kf_${kf.assetId.substring(0, 8)}.jpg` // Match our renamed files
             }))
         }))
     }));
@@ -203,7 +205,7 @@ export function ResultDashboard({ data, projectId }: ResultDashboardProps) {
                     <div ref={playerContainerRef}>
                         <VideoPlayer
                             ref={videoPlayerCallbackRef}
-                            src="/demo/source.mp4"
+                            src={`${basePath}/demo/source.mp4`}
                         />
                     </div>
                 </div>

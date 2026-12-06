@@ -6,8 +6,8 @@
 
 ## Live Demo
 
-- **Demo**: https://video-helper-landing.vercel.app/
-- **Chinese**: https://video-helper-landing.vercel.app/zh
+- **Demo**: https://ldj-creat.github.io/video-helper-landing/
+- **Chinese**: https://ldj-creat.github.io/video-helper-landing/zh/
 - **Main open-source project**: https://github.com/LDJ-creat/video-helper
 - **Download app**: https://github.com/LDJ-creat/video-helper/releases
 
@@ -27,27 +27,22 @@ The complete monorepo (video pipeline, backend services, full editor) lives in t
 ## Local Development
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+## Deploy on GitHub Pages
 
-Push to Git and Vercel builds automatically.
-
-Requirements:
-
-- Node.js 20+
-- Next.js 16 App Router
+Pushes to `main` trigger GitHub Actions to build and deploy `out/`. For the first deployment, choose **GitHub Actions** under **Settings → Pages → Source**.
 
 ## SEO Files
 
 | Path | Purpose |
 |------|---------|
 | `/robots.txt` | Crawler rules and sitemap reference |
-| `/sitemap.xml` | Site URLs (`/`, `/zh`) |
+| `/sitemap.xml` | Site URLs (`/`, `/zh/`) |
 | `/llms.txt` | LLM-readable project summary |
 | `/og.png` | Open Graph social share image |
 
